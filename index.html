@@ -1250,7 +1250,11 @@ function buildSession(scope) {
 
   // An all-topic session is intentionally short; focused sessions cover a full topic.
   if (scope === 'all') {
-    return shuffle(formulaItems).slice(0, 20).concat(shuffle(instanceItems).slice(0, 10));
+    // Start with one formula from every topic, then fill the remaining slots at random.
+    const onePerTopic = pool.map(t => shuffle(formulaItems.filter(item => item.topic === t.id))[0]).filter(Boolean);
+    const selected = new Set(onePerTopic.map(item => item.key));
+    const extraFormulas = shuffle(formulaItems.filter(item => !selected.has(item.key))).slice(0, Math.max(0, 20 - onePerTopic.length));
+    return shuffle(onePerTopic.concat(extraFormulas)).concat(shuffle(instanceItems).slice(0, 10));
   }
   return shuffle(formulaItems).concat(shuffle(instanceItems));
 }
