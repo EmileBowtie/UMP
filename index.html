@@ -1104,7 +1104,7 @@ const TOPICS = [
     ],
     gen() {
       const a = randInt(1, 8), b = randInt(1, 8), c = randInt(1, 8), d = randInt(1, 8), ans = a*d-b*c;
-      return { q: 'Find the determinant of \\(\\begin{pmatrix}' + a + '&' + b + '\\\\\\\\' + c + '&' + d + '\\end{pmatrix}\\).', o: [String(ans), String(a*d+b*c), String(a+b-c-d)], a: 0, e: 'For a 2×2 matrix, det = ad − bc.', w: ['', 'Remember the minus sign.', 'That is not the determinant formula.'] };
+      return { q: 'Find the determinant of a matrix with rows (' + a + ', ' + b + ') and (' + c + ', ' + d + ').', o: [String(ans), String(a*d+b*c), String(a+b-c-d)], a: 0, e: 'For a 2×2 matrix, det = ad − bc.', w: ['', 'Remember the minus sign.', 'That is not the determinant formula.'] };
     }
   },
   {
