@@ -349,6 +349,69 @@
 
   .katex { font-size: 1.08em; }
   .lcard .katex { font-size: 1.02em; }
+
+  /* ---------- UMP refresh: calm, focused, responsive ---------- */
+  :root {
+    --bg: #111217;
+    --surface: #1b1d24;
+    --surface-2: #242630;
+    --line: #343743;
+    --text: #f3f3f6;
+    --muted: #a4a6b2;
+    --accent: #a78bfa;
+    --accent-ink: #171124;
+    --neon: #b6a0ff;
+    --ok: #6ee7a8;
+    --bad: #f09aa6;
+    color-scheme: dark;
+  }
+  html, body { background: #111217; }
+  .organic-bg { display: none; }
+  .app { min-height: 100dvh; height: 100dvh; justify-content: center; padding: 0 20px; }
+  .phone { width: min(100%, 880px); max-width: 880px; background: transparent; }
+  .phone.panel { background: #111217; }
+  @media (min-width: 600px) {
+    .phone.panel { border: 0; }
+  }
+  .screen { transition: none; }
+  #home { padding: 32px 28px 18px; }
+  .home-in { max-width: 580px; gap: 25px; }
+  .kick { color: var(--muted); text-shadow: none; font-size: .88rem; letter-spacing: .04em; }
+  .home-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 650; letter-spacing: -.04em; }
+  .controls { max-width: 560px; }
+  .controls .btn { border-radius: 10px; }
+  .btn { border-radius: 10px; box-shadow: none; }
+  .btn.big { font-size: 1.05rem; padding: 15px 30px; min-width: 210px; }
+  .btn:hover { filter: brightness(1.08); }
+  .dd-toggle, .language-select { background-color: var(--surface); border-color: var(--line); backdrop-filter: none; }
+  .dd-menu { background: var(--surface); border-color: var(--line); box-shadow: 0 12px 28px rgba(0,0,0,.25); }
+  .dd-item:hover { background: var(--surface-2); color: var(--text); }
+  .dd-item.active { color: var(--neon); }
+  .lcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .lcard h3 { color: var(--neon); }
+  .lcard li { background: var(--surface-2); border-radius: 8px; }
+  #learn { width: min(100%, 760px); left: 50%; right: auto; transform: translateX(-50%); padding: 24px 24px 0; }
+  #review { width: min(100%, 760px); left: 50%; right: auto; transform: translateX(-50%); padding-left: 24px; padding-right: 24px; }
+  .option { border-radius: 10px; background: var(--surface); }
+  .option:hover:not(:disabled) { border-color: #7262a5; }
+  .score { font-size: 2.8rem; }
+  .miss, .clean { border: 1px solid var(--line); border-radius: 10px; }
+  .x { border-radius: 10px; background: var(--surface); border-color: var(--line); }
+  .timer { text-shadow: none; }
+  .timer.warn, .timer.crit { text-shadow: none; }
+  .s-body { max-width: 600px; margin: 0 auto; }
+  .bar { background: #292b35; }
+  .bar i { background: var(--accent); }
+  .home-foot { gap: 8px; }
+  .meta { color: var(--muted); }
+  @media (max-width: 600px) {
+    .app { padding: 0; }
+    .phone { width: 100%; }
+    #home { padding: 24px 20px 12px; }
+    .home-in { gap: 20px; }
+    #learn, #review { width: 100%; left: 0; right: 0; transform: none; padding-left: 20px; padding-right: 20px; }
+  }
+
 </style>
 </head>
 <body>
@@ -841,7 +904,231 @@ const TOPICS = [
       { q: '\\(\\int \\csc^2 x\\,dx =\\)?', o: ['\\(-\\cot x+C\\)', '\\(\\cot x+C\\)', '\\(-\\tan x+C\\)'], a: 0, e: 'Derivative of cot is −csc².', w: ['', 'Missing minus.', 'Wrong function.'] },
       { q: '\\(\\int \\sec x\\tan x\\,dx =\\)?', o: ['\\(\\sec x+C\\)', '\\(\\tan x+C\\)', '\\(-\\sec x+C\\)'], a: 0, e: 'Derivative of sec is sec tan.', w: ['', 'Wrong.', 'Sign error.'] }
     ]
-  }
+  },
+
+  {
+    id: 'arith',
+    name: 'Arithmetic',
+    overview: [
+      'Order of operations: parentheses → powers → multiplication/division → addition/subtraction',
+      '\\(a+b=b+a\\), \\(ab=ba\\)',
+      '\\(a(b+c)=ab+ac\\)',
+      '\\(a-b=a+(-b)\\)',
+      '\\(a\\div b=\\dfrac{a}{b}\\) (b ≠ 0)'
+    ],
+    formulas: [
+      { q: 'Which operation is done first in \\(8+2\\times3\\)?', o: ['Multiplication', 'Addition', 'Both left to right'], a: 0, e: 'Multiplication comes before addition.', w: ['', 'Addition is done after multiplication.', 'Order of operations matters.'] },
+      { q: 'Which property is shown by \\(a+b=b+a\\)?', o: ['Commutative property', 'Associative property', 'Distributive property'], a: 0, e: 'The order of the terms can change.', w: ['', 'Associative changes grouping.', 'Distributive expands brackets.'] },
+      { q: 'Expand \\(a(b+c)\\).', o: ['\\(ab+ac\\)', '\\(ab+c\\)', '\\(a+b+c\\)'], a: 0, e: 'Multiply a by each term inside the brackets.', w: ['', 'c was not multiplied.', 'Incorrect expansion.'] },
+      { q: 'What is \\(a-b\\) equivalent to?', o: ['\\(a+(-b)\\)', '\\(b-a\\)', '\\(-a+b\\)'], a: 0, e: 'Subtracting is adding the opposite.', w: ['', 'The order is reversed.', 'This is b − a.'] },
+      { q: 'Division by zero is…', o: ['Undefined', 'Always zero', 'Always one'], a: 0, e: 'A quotient with zero as the divisor is undefined.', w: ['', 'Zero cannot be the divisor.', 'There is no general value of one.'] }
+    ],
+    gen() {
+      const a = randInt(2, 12), b = randInt(2, 9), c = randInt(2, 8);
+      const n = a + b * c;
+      return { q: 'Evaluate \\\\(' + a + '+' + b + '\\\\times' + c + '\\\\).', o: [String(n), String((a+b)*c), String(a+b+c)], a: 0, e: 'Multiply first: ' + b + ' × ' + c + ', then add ' + a + '.', w: ['', 'The brackets change the order.', 'Added instead of multiplying.'] };
+    }
+  },
+  {
+    id: 'frac',
+    name: 'Fractions',
+    overview: [
+      'Equivalent fractions: \\(\\dfrac{a}{b}=\\dfrac{ka}{kb}\\)',
+      'Addition: \\(\\dfrac{a}{b}+\\dfrac{c}{d}=\\dfrac{ad+bc}{bd}\\)',
+      'Multiplication: \\(\\dfrac{a}{b}\\cdot\\dfrac{c}{d}=\\dfrac{ac}{bd}\\)',
+      'Division: \\(\\dfrac{a}{b}\\div\\dfrac{c}{d}=\\dfrac{a}{b}\\cdot\\dfrac{d}{c}\\)',
+      'A fraction is simplified by dividing numerator and denominator by their GCD'
+    ],
+    formulas: [
+      { q: 'How do you add \\(\\dfrac{a}{b}+\\dfrac{c}{d}\\)?', o: ['\\(\\dfrac{ad+bc}{bd}\\)', '\\(\\dfrac{a+c}{b+d}\\)', '\\(\\dfrac{ac}{bd}\\)'], a: 0, e: 'Use a common denominator.', w: ['', 'Do not add denominators.', 'That is the multiplication rule.'] },
+      { q: 'How do you multiply two fractions?', o: ['Multiply numerators and denominators', 'Add numerators and denominators', 'Invert the first fraction'], a: 0, e: 'Multiply straight across.', w: ['', 'That is not the multiplication rule.', 'For division, invert the second fraction.'] },
+      { q: 'How do you divide by a fraction?', o: ['Multiply by its reciprocal', 'Multiply by the same fraction', 'Add its reciprocal'], a: 0, e: 'Keep the first fraction, change division to multiplication, flip the second.', w: ['', 'The second fraction must be inverted.', 'Do not add.'] },
+      { q: 'What makes two fractions equivalent?', o: ['They have the same value', 'They have the same numerator', 'They have the same denominator'], a: 0, e: 'Their written forms differ, but their values are equal.', w: ['', 'Numerators can differ.', 'Denominators can differ.'] },
+      { q: 'To simplify a fraction, divide top and bottom by…', o: ['The same common factor', 'Two unrelated numbers', 'The denominator only'], a: 0, e: 'The numerator and denominator must be divided by the same non-zero factor.', w: ['', 'The value would change.', 'Both parts must be changed.'] }
+    ],
+    gen() {
+      const a = randInt(1, 8), b = randInt(2, 9), c = randInt(1, 8), d = randInt(2, 9);
+      const good = (a*d + c*b) + '/' + (b*d);
+      return { q: 'Add \\\\(' + a + '/' + b + '+' + c + '/' + d + '\\\\).', o: [good, (a+c)+'/'+(b+d), (a*c)+'/'+(b*d)], a: 0, e: 'Cross-multiply the numerators and multiply the denominators.', w: ['', 'Denominators cannot simply be added.', 'That is the multiplication pattern.'] };
+    }
+  },
+  {
+    id: 'pct',
+    name: 'Percentages',
+    overview: [
+      'Percentage: \\(p\\% = \\dfrac{p}{100}\\)',
+      'Part = \\(\\dfrac{p}{100}\\times\\) whole',
+      'Percentage change: \\(\\dfrac{\\text{new}-\\text{old}}{\\text{old}}\\times100\\%\\)',
+      'New value after increase: \\(A(1+r)\\)',
+      'New value after decrease: \\(A(1-r)\\)'
+    ],
+    formulas: [
+      { q: 'What does \\(p\\%\\) mean?', o: ['\\(\\dfrac{p}{100}\\)', '\\(p\\times100\\)', '\\(100-p\\)'], a: 0, e: 'Percent means per hundred.', w: ['', 'That multiplies by 100.', 'That is subtraction.'] },
+      { q: 'How do you find p% of a number A?', o: ['\\(\\dfrac{p}{100}A\\)', '\\(\\dfrac{100}{p}A\\)', '\\(p+A\\)'], a: 0, e: 'Convert the percentage to a decimal and multiply by the whole.', w: ['', 'The fraction is inverted.', 'This adds instead of taking a part.'] },
+      { q: 'How do you calculate percentage change?', o: ['\\(\\dfrac{new-old}{old}\\times100\\%\\)', '\\(\\dfrac{old-new}{new}\\times100\\%\\)', '\\((new-old)\\times100\\%\\)'], a: 0, e: 'Divide the change by the original value.', w: ['', 'The denominator should be the original value.', 'You must divide by the original value.'] },
+      { q: 'A 20% increase is equivalent to multiplying by…', o: ['1.2', '0.2', '0.8'], a: 0, e: '100% + 20% = 120% = 1.2.', w: ['', 'That is only the increase.', 'That is a 20% decrease.'] },
+      { q: 'A 15% decrease is equivalent to multiplying by…', o: ['0.85', '1.15', '0.15'], a: 0, e: '100% − 15% = 85% = 0.85.', w: ['', 'That is a 15% increase.', 'That is only the amount removed.'] }
+    ],
+    gen() {
+      const whole = randInt(20, 100) * 10, p = pick([5, 10, 15, 20, 25, 30, 40, 50]);
+      const answer = whole*p/100;
+      return { q: 'Find ' + p + '% of ' + whole + '.', o: [String(answer), String(whole*p), String(whole-p)], a: 0, e: p + '% means ' + p + '/100. Multiply ' + whole + ' by that fraction.', w: ['', 'The percentage was not divided by 100.', 'Subtracted the percentage number.'] };
+    }
+  },
+  {
+    id: 'geo',
+    name: 'Geometry',
+    overview: [
+      'Rectangle area: \\(A=lw\\); perimeter: \\(P=2(l+w)\\)',
+      'Triangle area: \\(A=\\dfrac12 bh\\)',
+      'Circle: \\(C=2\\pi r\\), \\(A=\\pi r^2\\)',
+      'Pythagorean theorem: \\(a^2+b^2=c^2\\)',
+      'Sum of interior angles of an n-sided polygon: \\((n-2)180^\\circ\\)'
+    ],
+    formulas: [
+      { q: 'Area of a rectangle?', o: ['\\(A=lw\\)', '\\(A=2(l+w)\\)', '\\(A=l+w\\)'], a: 0, e: 'Multiply length by width.', w: ['', 'That is the perimeter.', 'That is not area.'] },
+      { q: 'Area of a triangle?', o: ['\\(A=\\dfrac12 bh\\)', '\\(A=bh\\)', '\\(A=2bh\\)'], a: 0, e: 'Half the product of base and perpendicular height.', w: ['', 'Missing the factor one-half.', 'Twice the area.'] },
+      { q: 'Area of a circle?', o: ['\\(A=\\pi r^2\\)', '\\(A=2\\pi r\\)', '\\(A=\\pi d\\)'], a: 0, e: 'Square the radius and multiply by π.', w: ['', 'That is circumference.', 'That is also circumference.'] },
+      { q: 'Circumference of a circle?', o: ['\\(C=2\\pi r\\)', '\\(C=\\pi r^2\\)', '\\(C=\\pi r\\)'], a: 0, e: 'Circumference is 2πr or πd.', w: ['', 'That is area.', 'Missing a factor of 2.'] },
+      { q: 'Pythagorean theorem?', o: ['\\(a^2+b^2=c^2\\)', '\\(a+b=c\\)', '\\(a^2-b^2=c^2\\)'], a: 0, e: 'For a right triangle, the squares of the legs add to the square of the hypotenuse.', w: ['', 'Sides cannot be added this way.', 'Wrong sign.'] }
+    ],
+    gen() {
+      const a = randInt(3, 9), b = randInt(3, 9);
+      return { q: 'Find the area of a rectangle with sides ' + a + ' and ' + b + '.', o: [String(a*b), String(2*(a+b)), String(a+b)], a: 0, e: 'Area = length × width = ' + a + ' × ' + b + '.', w: ['', 'That is the perimeter.', 'Added the sides.'] };
+    }
+  },
+  {
+    id: 'func',
+    name: 'Functions',
+    overview: [
+      'Function notation: \\(y=f(x)\\)',
+      'Composite function: \\((f\\circ g)(x)=f(g(x))\\)',
+      'Inverse function: \\(f^{-1}(f(x))=x\\)',
+      'Even function: \\(f(-x)=f(x)\\)',
+      'Odd function: \\(f(-x)=-f(x)\\)'
+    ],
+    formulas: [
+      { q: 'What does \\(f(3)\\) mean?', o: ['The value of the function when x = 3', 'The function multiplied by 3', 'The third function'], a: 0, e: 'Substitute 3 for every x in the function.', w: ['', 'It is function notation, not multiplication.', 'The number is the input.'] },
+      { q: 'What is \\((f\\circ g)(x)\\)?', o: ['\\(f(g(x))\\)', '\\(g(f(x))\\)', '\\(f(x)+g(x)\\)'], a: 0, e: 'Apply g first, then apply f to the result.', w: ['', 'The order is reversed.', 'Composition is not addition.'] },
+      { q: 'What is the defining property of an inverse function?', o: ['\\(f^{-1}(f(x))=x\\)', '\\(f^{-1}(x)=f(x)\\)', '\\(f^{-1}(f(x))=0\\)'], a: 0, e: 'A function and its inverse undo each other.', w: ['', 'An inverse is not usually the same function.', 'They return the original input.'] },
+      { q: 'An even function satisfies…', o: ['\\(f(-x)=f(x)\\)', '\\(f(-x)=-f(x)\\)', '\\(f(x)=0\\)'], a: 0, e: 'Even functions are symmetric about the y-axis.', w: ['', 'That is the odd-function property.', 'Not required.'] },
+      { q: 'An odd function satisfies…', o: ['\\(f(-x)=-f(x)\\)', '\\(f(-x)=f(x)\\)', '\\(f(x)=x\\)'], a: 0, e: 'Odd functions have origin symmetry.', w: ['', 'That is the even-function property.', 'Only one example.'] }
+    ],
+    gen() {
+      const m = randInt(2, 6), b = randInt(1, 8), x = randInt(1, 5), ans = m*x+b;
+      return { q: 'If f(x) = ' + m + 'x + ' + b + ', find f(' + x + ').', o: [String(ans), String(m+b+x), String(m*x-b)], a: 0, e: 'Substitute x = ' + x + ': ' + m + ' × ' + x + ' + ' + b + ' = ' + ans + '.', w: ['', 'Added the input instead of multiplying.', 'Used subtraction instead of addition.'] };
+    }
+  },
+  {
+    id: 'lim',
+    name: 'Limits',
+    overview: [
+      'Limit notation: \\(\\lim_{x\\to a}f(x)=L\\)',
+      'Sum rule: \\(\\lim(f+g)=\\lim f+\\lim g\\)',
+      'Product rule: \\(\\lim(fg)=(\\lim f)(\\lim g)\\)',
+      'Quotient rule: \\(\\lim\\dfrac{f}{g}=\\dfrac{\\lim f}{\\lim g}\\), if the denominator limit is non-zero',
+      'A function is continuous at a when \\(\\lim_{x\\to a}f(x)=f(a)\\)'
+    ],
+    formulas: [
+      { q: 'What does \\(\\lim_{x\\to a}f(x)=L\\) describe?', o: ['The value f(x) approaches as x approaches a', 'The value of x when f(x) = a', 'The derivative at a'], a: 0, e: 'A limit describes the behaviour near a point.', w: ['', 'That reverses input and output.', 'A limit is not a derivative.'] },
+      { q: 'Limit of a sum?', o: ['\\(\\lim f+\\lim g\\)', '\\(\\lim f\\times\\lim g\\)', '\\(\\lim f-\\lim g\\)'], a: 0, e: 'The limit of a sum is the sum of the limits, when they exist.', w: ['', 'That is the product rule.', 'Wrong operation.'] },
+      { q: 'When can you use the quotient law directly?', o: ['When the denominator limit is non-zero', 'Only when numerator is zero', 'Always, even if denominator limit is zero'], a: 0, e: 'The denominator limit must not be zero.', w: ['', 'That is not the condition.', 'Division by zero is not allowed.'] },
+      { q: 'A function is continuous at a if…', o: ['\\(\\lim_{x\\to a}f(x)=f(a)\\)', '\\(f(a)=0\\)', '\\(\\lim_{x\\to a}f(x)\\) does not exist'], a: 0, e: 'The limit exists and equals the function value.', w: ['', 'The value need not be zero.', 'Continuity requires the limit to exist.'] },
+      { q: 'What is \\(\\lim_{x\\to a}c\\) for a constant c?', o: ['c', 'a', '0'], a: 0, e: 'A constant remains unchanged.', w: ['', 'The input does not determine the constant.', 'A constant need not be zero.'] }
+    ],
+    gen() {
+      const a = randInt(1, 8), b = randInt(1, 8), x = randInt(1, 5);
+      return { q: 'If f(x) = ' + a + 'x + ' + b + ', find \\\\(' + '\\\\lim_{x\\\\to' + x + '}f(x)' + '\\\\).', o: [String(a*x+b), String(a+b+x), String(a*x-b)], a: 0, e: 'For a linear function, substitute x = ' + x + '.', w: ['', 'Added the input incorrectly.', 'Sign error.'] };
+    }
+  },
+  {
+    id: 'seq',
+    name: 'Sequences & series',
+    overview: [
+      'Arithmetic sequence: \\(a_n=a_1+(n-1)d\\)',
+      'Arithmetic sum: \\(S_n=\\dfrac{n}{2}(a_1+a_n)\\)',
+      'Geometric sequence: \\(a_n=a_1r^{n-1}\\)',
+      'Geometric sum: \\(S_n=a_1\\dfrac{1-r^n}{1-r}\\), r ≠ 1',
+      'Infinite geometric sum: \\(S_\\infty=\\dfrac{a_1}{1-r}\\), |r| < 1'
+    ],
+    formulas: [
+      { q: 'Nth term of an arithmetic sequence?', o: ['\\(a_n=a_1+(n-1)d\\)', '\\(a_n=a_1r^{n-1}\\)', '\\(a_n=a_1+nd\\)'], a: 0, e: 'Add the common difference n − 1 times.', w: ['', 'That is geometric.', 'One extra difference.'] },
+      { q: 'Sum of the first n terms of an arithmetic sequence?', o: ['\\(S_n=\\dfrac{n}{2}(a_1+a_n)\\)', '\\(S_n=a_1r^{n-1}\\)', '\\(S_n=na_n\\)'], a: 0, e: 'Multiply the number of terms by the average of the first and last terms.', w: ['', 'That is a geometric term.', 'Not generally correct.'] },
+      { q: 'Nth term of a geometric sequence?', o: ['\\(a_n=a_1r^{n-1}\\)', '\\(a_n=a_1+(n-1)d\\)', '\\(a_n=a_1r^n\\)'], a: 0, e: 'Multiply by the common ratio n − 1 times.', w: ['', 'That is arithmetic.', 'One extra multiplication.'] },
+      { q: 'When does an infinite geometric series converge?', o: ['\\(|r|<1\\)', '\\(|r|>1\\)', '\\(r=1\\)'], a: 0, e: 'The terms must shrink towards zero.', w: ['', 'The terms grow.', 'The terms do not approach zero.'] },
+      { q: 'Sum of an infinite geometric series?', o: ['\\(S_\\infty=\\dfrac{a_1}{1-r}\\)', '\\(S_\\infty=a_1(1-r)\\)', '\\(S_\\infty=\\dfrac{1-r}{a_1}\\)'], a: 0, e: 'This formula applies when |r| < 1.', w: ['', 'Missing the denominator.', 'The fraction is inverted.'] }
+    ],
+    gen() {
+      const first = randInt(1, 8), d = randInt(2, 6), n = randInt(3, 8), ans = first+(n-1)*d;
+      return { q: 'An arithmetic sequence starts at ' + first + ' and has common difference ' + d + '. Find term ' + n + '.', o: [String(ans), String(first+n*d), String(first*d*n)], a: 0, e: 'Use aₙ = a₁ + (n − 1)d.', w: ['', 'Used n instead of n − 1.', 'Multiplied instead of adding.'] };
+    }
+  },
+  {
+    id: 'prob',
+    name: 'Probability',
+    overview: [
+      'Probability: \\(P(A)=\\dfrac{\\text{favourable outcomes}}{\\text{total outcomes}}\\)',
+      'Complement: \\(P(A^c)=1-P(A)\\)',
+      'Addition rule for disjoint events: \\(P(A\\cup B)=P(A)+P(B)\\)',
+      'Independent events: \\(P(A\\cap B)=P(A)P(B)\\)',
+      'Conditional probability: \\(P(A|B)=\\dfrac{P(A\\cap B)}{P(B)}\\)'
+    ],
+    formulas: [
+      { q: 'Basic probability of an event?', o: ['\\(\\dfrac{\\text{favourable}}{\\text{total}}\\)', '\\(\\dfrac{\\text{total}}{\\text{favourable}}\\)', '\\(\\text{favourable}+\\text{total}\\)'], a: 0, e: 'Count favourable outcomes and divide by all equally likely outcomes.', w: ['', 'The fraction is inverted.', 'Probability is a ratio.'] },
+      { q: 'Probability of the complement of A?', o: ['\\(1-P(A)\\)', '\\(P(A)\\)', '\\(1+P(A)\\)'], a: 0, e: 'An event and its complement have probabilities that sum to 1.', w: ['', 'That is the original event.', 'Probabilities cannot add this way.'] },
+      { q: 'For independent events, what is P(A and B)?', o: ['\\(P(A)P(B)\\)', '\\(P(A)+P(B)\\)', '\\(P(A)-P(B)\\)'], a: 0, e: 'Multiply the probabilities for independent events.', w: ['', 'Addition is not the independent intersection rule.', 'Wrong operation.'] },
+      { q: 'Conditional probability P(A|B)?', o: ['\\(\\dfrac{P(A\\cap B)}{P(B)}\\)', '\\(\\dfrac{P(A)}{P(B)}\\)', '\\(P(A)P(B)\\)'], a: 0, e: 'Restrict the sample space to event B.', w: ['', 'The intersection is missing.', 'That is independence.'] },
+      { q: 'Probability must be between…', o: ['0 and 1', '−1 and 1', '0 and 1000'], a: 0, e: '0 means impossible; 1 means certain.', w: ['', 'Negative probabilities are not valid.', 'Probability is at most 1.'] }
+    ],
+    gen() {
+      const total = randInt(4, 12), good = randInt(1, total-1);
+      return { q: 'A bag has ' + good + ' red counters and ' + (total-good) + ' blue counters. What is P(red)?', o: [good+'/'+total, (total-good)+'/'+total, total+'/'+good], a: 0, e: 'Favourable red counters divided by all counters.', w: ['', 'That counts blue counters.', 'The fraction is inverted.'] };
+    }
+  },
+  {
+    id: 'matrix',
+    name: 'Matrices',
+    overview: [
+      'Matrix addition: add corresponding entries',
+      'Scalar multiplication: multiply every entry by the scalar',
+      'For a 2×2 matrix: \\(\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc\\)',
+      'Inverse: \\(A^{-1}=\\dfrac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\), if det ≠ 0',
+      'Matrix multiplication is generally not commutative: \\(AB\\ne BA\\)'
+    ],
+    formulas: [
+      { q: 'How do you add two matrices of the same size?', o: ['Add corresponding entries', 'Multiply corresponding entries', 'Swap rows and columns'], a: 0, e: 'Add each entry to the entry in the same position.', w: ['', 'That is not matrix addition.', 'That is a transpose.'] },
+      { q: 'Determinant of a 2×2 matrix?', o: ['\\(ad-bc\\)', '\\(ad+bc\\)', '\\(a+b-c-d\\)'], a: 0, e: 'Multiply the main diagonal and subtract the other diagonal.', w: ['', 'The determinant uses subtraction.', 'Incorrect expression.'] },
+      { q: 'When does a 2×2 matrix have an inverse?', o: ['When its determinant is non-zero', 'When its determinant is zero', 'When all entries are positive'], a: 0, e: 'A zero determinant means the matrix is singular.', w: ['', 'It is singular and has no inverse.', 'Signs do not determine invertibility.'] },
+      { q: 'What is the identity matrix?', o: ['A matrix with 1s on the main diagonal and 0s elsewhere', 'A matrix of all ones', 'A matrix of all zeros'], a: 0, e: 'Multiplying by the identity leaves a compatible matrix unchanged.', w: ['', 'That is an all-ones matrix.', 'That is the zero matrix.'] },
+      { q: 'Is matrix multiplication generally commutative?', o: ['No, usually AB ≠ BA', 'Yes, always AB = BA', 'Only for rectangular matrices'], a: 0, e: 'The order of matrix multiplication usually matters.', w: ['', 'This is not generally true.', 'Shape alone does not make it commutative.'] }
+    ],
+    gen() {
+      const a = randInt(1, 8), b = randInt(1, 8), c = randInt(1, 8), d = randInt(1, 8), ans = a*d-b*c;
+      return { q: 'Find the determinant of \\\\(\\\\begin{pmatrix}' + a + '&' + b + '\\\\\\\\' + c + '&' + d + '\\\\end{pmatrix}\\\\).', o: [String(ans), String(a*d+b*c), String(a+b-c-d)], a: 0, e: 'For a 2×2 matrix, det = ad − bc.', w: ['', 'Remember the minus sign.', 'That is not the determinant formula.'] };
+    }
+  },
+  {
+    id: 'vector',
+    name: 'Vectors',
+    overview: [
+      'Magnitude in 2D: \\(|\\vec v|=\\sqrt{x^2+y^2}\\)',
+      'Dot product: \\(\\vec a\\cdot\\vec b=a_xb_x+a_yb_y\\)',
+      'Angle: \\(\\cos\\theta=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}\\)',
+      'Scalar multiplication: \\(k(x,y)=(kx,ky)\\)',
+      'Vectors are equal when their corresponding components are equal'
+    ],
+    formulas: [
+      { q: 'Magnitude of vector \\((x,y)\\)?', o: ['\\(\\sqrt{x^2+y^2}\\)', '\\(x+y\\)', '\\(x^2+y^2\\)'], a: 0, e: 'Use the Pythagorean theorem.', w: ['', 'The components are not simply added.', 'The square root is missing.'] },
+      { q: 'Dot product in 2D?', o: ['\\(a_xb_x+a_yb_y\\)', '\\(a_x+b_x+a_y+b_y\\)', '\\(a_xb_y-a_yb_x\\)'], a: 0, e: 'Multiply corresponding components and add.', w: ['', 'This adds components rather than multiplying.', 'That resembles a 2D determinant.'] },
+      { q: 'If two non-zero vectors are perpendicular, their dot product is…', o: ['0', '1', '−1'], a: 0, e: 'The cosine of 90° is zero.', w: ['', 'Not generally.', 'Not generally.'] },
+      { q: 'What does multiplying a vector by k do?', o: ['Multiplies every component by k', 'Adds k to every component', 'Changes only the first component'], a: 0, e: 'Scalar multiplication scales all components.', w: ['', 'That is vector addition with a special vector.', 'All components are affected.'] },
+      { q: 'When are two vectors equal?', o: ['When all corresponding components are equal', 'When they have the same magnitude only', 'When they point in opposite directions'], a: 0, e: 'Equal vectors have the same magnitude and direction.', w: ['', 'Direction matters too.', 'Opposite directions are not equal.'] }
+    ],
+    gen() {
+      const x = randInt(1, 8), y = randInt(1, 8);
+      return { q: 'Find the magnitude of vector (' + x + ', ' + y + ').', o: ['√' + (x*x+y*y), String(x+y), String(x*x+y*y)], a: 0, e: 'Magnitude = √(x² + y²).', w: ['', 'Added the components.', 'Forgot the square root.'] };
+    }
+  },
 ];
 
 
@@ -938,7 +1225,7 @@ const UI_RU={all:'Все темы',groups:'Разделы формул',learn:'�
 const WORD_RU_EXTRA={"What":"Что","means":"означает","If":"Если","For":"Для","find":"найдите","calculate":"вычислите","Evaluate":"Вычислите","Simplify":"Упростите","Expand":"Раскройте скобки","Factor":"Разложите на множители","Solve":"Решите","A quadratic has":"Квадратное уравнение имеет","How many distinct real roots":"Сколько различных действительных корней","Complete the square":"Выделите полный квадрат","What constant is subtracted":"какая константа вычитается","at x":"при x","using":"используя","formula":"формулу","as a power":"в виде степени","as a":"в виде","find c":"найдите c","derivative of":"производную","Derivative":"Производная","Derivatives":"Производные","Derivative:":"Производная:","Derivative of":"Производная от","Find":"Найдите"," of the function":" функции"," and the other formula":" и другая формула","Standard.":"Стандартная формула.","No minus.":"Без минуса.","Wrong form.":"Неверная форма.","Wrong function.":"Неверная функция.","Forgot to divide.":"Забыли разделить.","That is the derivative.":"Это производная.","That is arcsin.":"Это арксинус.","That is arctan.":"Это арктангенс.","Order reversed.":"Порядок перепутан.","Missing middle term.":"Пропущен средний член.","Wrong argument.":"Неверный аргумент.","The derivative is":"Производная равна","The derivative of":"Производная от","The antiderivative":"Первообразная","Standard trigonometric value":"Табличное значение тригонометрической функции","Standard value":"Табличное значение","The logarithm of its base is 1.":"Логарифм основания по этому же основанию равен 1.","The principal square root is non-negative.":"Арифметический квадратный корень неотрицателен.","Subtract b, then divide by a.":"Вычтите b, затем разделите на a.","The product rule adds logarithms.":"Логарифм произведения равен сумме логарифмов.","The quotient rule subtracts logarithms.":"Логарифм частного равен разности логарифмов.","Use the co-function identity.":"Используйте формулу приведения.","Apply the power rule.":"Примените правило степени.","Substitute x=2 and n=2.":"Подставьте x=2 и n=2.","Substitute x=1.":"Подставьте x=1.","The Pythagorean identity always equals 1.":"Основное тригонометрическое тождество равно 1."};
 const WORD_RU_EXTRA_MORE={" equal to?":"?","Quadratic formula for":"Формула корней квадратного уравнения для","the quadratic has":"квадратное уравнение имеет","Completing the square":"Выделение полного квадрата","Derivative of a constant":"Производная постоянной","Definite integral":"Определённый интеграл","Definite:":"Определённый интеграл:","Change of base formula":"Формула перехода к новому основанию","using the quadratic formula":"по формуле корней квадратного уравнения","chain-rule product":"произведение по правилу цепочки","Ratios:":"Тригонометрические отношения:","Reciprocal:":"Обратные функции:","Values:":"Значения:","Complementary:":"Формулы приведения:","Pythagorean:":"Основное тождество:","Double angle:":"Формулы двойного угла:","Sum:":"Сумма углов:","Linear:":"Линейное уравнение:","Discriminant:":"Дискриминант:","Product:":"Произведение:","Quotient:":"Частное:","Chain:":"Правило цепочки:","Standard.":"Стандартная формула.","Standard inverse trig.":"Стандартная формула обратной тригонометрической функции.","Missing the absolute value.":"Пропущен знак модуля.","Cannot add under one root.":"Нельзя складывать под одним корнем.","That is the derivative.":"Это производная.","That is the expansion of":"Это раскрытие выражения","Forgot to divide.":"Забыли разделить.","Wrong nesting.":"Неверная запись степени.","Not the product of derivatives.":"Это не произведение производных.","Wrong sign.":"Неверный знак.","Wrong form.":"Неверная форма.","Inverse function.":"Обратная функция.","Power rule misuse.":"Неверно применено правило степени.","Order reversed.":"Порядок перепутан.","Fundamental theorem of calculus.":"Основная теорема анализа.","e^x is its own derivative.":"Производная e^x равна e^x.","Antiderivative of sin is −cos.":"Первообразная синуса равна минус косинусу.","Antiderivative of cos is sin.":"Первообразная косинуса равна синусу."};
 const WORD_RU_EXTRA_LAST={"two roots":"два корня","two distinct real roots":"два различных действительных корня","one real root":"один действительный корень","no real roots":"нет действительных корней","exactly one real root (repeated)":"один действительный корень кратности два","repeated root":"кратный корень","Definition:":"Определение:","Change of base:":"Переход к новому основанию:","Positive discriminant":"Положительный дискриминант","Zero discriminant":"Нулевой дискриминант","Negative discriminant":"Отрицательный дискриминант","Product rule for radicals.":"Правило произведения корней.","Quotient rule for radicals.":"Правило частного корней.","Principal square root is non-negative":"Арифметический квадратный корень неотрицателен"};
-const TOPIC_RU={sqrt:'Квадратные корни',pow:'Степени',binom:'Формулы сокращённого умножения',eq:'Уравнения',log:'Логарифмы',trig:'Тригонометрия',der:'Производные',int:'Интегралы'};
+const TOPIC_RU={sqrt:'Квадратные корни',pow:'Степени',binom:'Формулы сокращённого умножения',eq:'Уравнения',log:'Логарифмы',trig:'Тригонометрия',der:'Производные',int:'Интегралы',arith:'Арифметика',frac:'Дроби',pct:'Проценты',geo:'Геометрия',func:'Функции',lim:'Пределы',seq:'Последовательности и ряды',prob:'Теория вероятностей',matrix:'Матрицы',vector:'Векторы'};
 const WORD_RU={'What is':'Чему равно','Evaluate':'Вычислите','Simplify':'Упростите','Expand':'Раскройте скобки','Factor':'Разложите на множители','Solve':'Решите','If':'Если','find':'найдите','derivative of':'производную','Standard trigonometric value':'Табличное значение','Product rule':'Правило произведения','Quotient rule':'Правило частного','Power rule':'Правило степени','Chain rule':'Правило цепочки','Difference of squares':'Разность квадратов','Square of a sum':'Квадрат суммы','Square of a difference':'Квадрат разности','Cube of a sum':'Куб суммы','Cube of a difference':'Куб разности','The derivative is':'Производная равна','The derivative of a constant is zero':'Производная постоянной равна нулю','The reciprocal of':'Обратное значение','Wrong':'Неверно','Sign error':'Ошибка знака','Missing minus':'Пропущен минус','The Pythagorean identity equals 1.':'Основное тригонометрическое тождество равно 1.','Check the substitution.':'Проверьте подстановку.','Recheck the arithmetic.':'Проверьте вычисления.'};
 function T(k){return currentLanguage==='ru'?(UI_RU[k]||k):({all:'All topics',groups:'Formula groups',learn:'Learn formulas',title:'Formula Memorization',start:'Start Training',reset:'Reset my results',formula:'Formula',practice:'Practice',next:'Next',finish:'Finish',delete:'Delete all practice results?',complete:'Session complete',mistakes:'Mistakes round',first:'first try',review:'Review now',noMistakes:'No mistakes — solid recall.',answer:'Answer: ',chose:'You chose:',slip:'Likely slip:',method:'Method:',byTopic:'By topic',topic:'Topic',nextReview:'Next review',new:'New session',home:'Home',timeRan:'Time ran out',end:'End session'}[k]||k);}
 function localize(s){if(currentLanguage!=='ru'||typeof s!=='string')return s;return s.split(/(\\\([\s\S]*?\\\))/g).map(p=>{if(p.startsWith('\\('))return p.replace(/\\arctan/g,'\\operatorname{arctg}').replace(/\\sec\^2\s*([a-zA-Z])/g,'\\dfrac{1}{\\cos^2 $1}').replace(/\\csc\^2\s*([a-zA-Z])/g,'\\dfrac{1}{\\sin^2 $1}').replace(/\\sec\s*([a-zA-Z])/g,'\\dfrac{1}{\\cos $1}').replace(/\\csc\s*([a-zA-Z])/g,'\\dfrac{1}{\\sin $1}').replace(/\\tan/g,'\\operatorname{tg}').replace(/\\cot/g,'\\operatorname{ctg}');let o=p;Object.keys({...WORD_RU,...WORD_RU_EXTRA,...WORD_RU_EXTRA_MORE,...WORD_RU_EXTRA_LAST}).sort((a,b)=>b.length-a.length).forEach(k=>o=o.split(k).join((WORD_RU_EXTRA_LAST[k]||WORD_RU_EXTRA_MORE[k]||WORD_RU_EXTRA[k]||WORD_RU[k])));return o.replace(/\barctan\b/g,'arctg').replace(/\btan\b/g,'tg').replace(/\bcot\b/g,'ctg').replace(/\band\b/g,'и').replace(/\bfor\b/g,'для').replace(/\bat\b/g,'при').replace(/\bfrom\b/g,'от').replace(/\bthe\b/g,'');}).join('');}
@@ -953,17 +1240,18 @@ function buildSession(scope) {
   const instanceItems = [];
 
   pool.forEach(t => {
-    // Phase 1: every abstract formula question
     t.formulas.forEach((q, i) => {
       formulaItems.push({ topic: t.id, i, phase: 'formula', key: `${t.id}-f-${i}` });
     });
-    // Phase 2: one randomized numeric substitution task per formula
     t.formulas.forEach((_, i) => {
       instanceItems.push({ topic: t.id, i, phase: 'instance', key: `${t.id}-i-${i}` });
     });
   });
 
-  // Formulas first (shuffled within phase), then instances (shuffled within phase)
+  // An all-topic session is intentionally short; focused sessions cover a full topic.
+  if (scope === 'all') {
+    return shuffle(formulaItems).slice(0, 20).concat(shuffle(instanceItems).slice(0, 10));
+  }
   return shuffle(formulaItems).concat(shuffle(instanceItems));
 }
 
