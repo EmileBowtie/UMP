@@ -926,7 +926,7 @@ const TOPICS = [
     gen() {
       const a = randInt(2, 12), b = randInt(2, 9), c = randInt(2, 8);
       const n = a + b * c;
-      return { q: 'Evaluate \\\\(' + a + '+' + b + '\\\\times' + c + '\\\\).', o: [String(n), String((a+b)*c), String(a+b+c)], a: 0, e: 'Multiply first: ' + b + ' × ' + c + ', then add ' + a + '.', w: ['', 'The brackets change the order.', 'Added instead of multiplying.'] };
+      return { q: 'Evaluate \\(' + a + '+' + b + '\\times' + c + '\\).', o: [String(n), String((a+b)*c), String(a+b+c)], a: 0, e: 'Multiply first: ' + b + ' × ' + c + ', then add ' + a + '.', w: ['', 'The brackets change the order.', 'Added instead of multiplying.'] };
     }
   },
   {
@@ -949,7 +949,7 @@ const TOPICS = [
     gen() {
       const a = randInt(1, 8), b = randInt(2, 9), c = randInt(1, 8), d = randInt(2, 9);
       const good = (a*d + c*b) + '/' + (b*d);
-      return { q: 'Add \\\\(' + a + '/' + b + '+' + c + '/' + d + '\\\\).', o: [good, (a+c)+'/'+(b+d), (a*c)+'/'+(b*d)], a: 0, e: 'Cross-multiply the numerators and multiply the denominators.', w: ['', 'Denominators cannot simply be added.', 'That is the multiplication pattern.'] };
+      return { q: 'Add \\(' + a + '/' + b + '+' + c + '/' + d + '\\).', o: [good, (a+c)+'/'+(b+d), (a*c)+'/'+(b*d)], a: 0, e: 'Cross-multiply the numerators and multiply the denominators.', w: ['', 'Denominators cannot simply be added.', 'That is the multiplication pattern.'] };
     }
   },
   {
@@ -1038,7 +1038,7 @@ const TOPICS = [
     ],
     gen() {
       const a = randInt(1, 8), b = randInt(1, 8), x = randInt(1, 5);
-      return { q: 'If f(x) = ' + a + 'x + ' + b + ', find \\\\(' + '\\\\lim_{x\\\\to' + x + '}f(x)' + '\\\\).', o: [String(a*x+b), String(a+b+x), String(a*x-b)], a: 0, e: 'For a linear function, substitute x = ' + x + '.', w: ['', 'Added the input incorrectly.', 'Sign error.'] };
+      return { q: 'If f(x) = ' + a + 'x + ' + b + ', find \\(' + '\\lim_{x\\to' + x + '}f(x)' + '\\).', o: [String(a*x+b), String(a+b+x), String(a*x-b)], a: 0, e: 'For a linear function, substitute x = ' + x + '.', w: ['', 'Added the input incorrectly.', 'Sign error.'] };
     }
   },
   {
@@ -1104,7 +1104,7 @@ const TOPICS = [
     ],
     gen() {
       const a = randInt(1, 8), b = randInt(1, 8), c = randInt(1, 8), d = randInt(1, 8), ans = a*d-b*c;
-      return { q: 'Find the determinant of \\\\(\\\\begin{pmatrix}' + a + '&' + b + '\\\\\\\\' + c + '&' + d + '\\\\end{pmatrix}\\\\).', o: [String(ans), String(a*d+b*c), String(a+b-c-d)], a: 0, e: 'For a 2×2 matrix, det = ad − bc.', w: ['', 'Remember the minus sign.', 'That is not the determinant formula.'] };
+      return { q: 'Find the determinant of \\(\\begin{pmatrix}' + a + '&' + b + '\\\\\\\\' + c + '&' + d + '\\end{pmatrix}\\).', o: [String(ans), String(a*d+b*c), String(a+b-c-d)], a: 0, e: 'For a 2×2 matrix, det = ad − bc.', w: ['', 'Remember the minus sign.', 'That is not the determinant formula.'] };
     }
   },
   {
