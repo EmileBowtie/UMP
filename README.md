@@ -1,21 +1,22 @@
-# UMP — Ultimate Math Practice
+# UMP — Math Speedrun
 
-A lightweight browser-based tool for memorising mathematical formulas and practising how to use them.
+UMP is a browser-based math game built around one continuous progression: start with arithmetic and work your way through algebra, geometry, probability, trigonometry, and calculus.
 
-## What it does
+## How it works
 
-- Browse a formula reference for each topic.
-- Practise formula recall first, then solve randomly generated examples.
-- Get immediate feedback and review mistakes at the end of a session.
-- Track results and spaced-repetition review dates in the current browser.
-- Switch between English and Russian.
+- **Speedrun:** complete 18 stages in a fixed route, from arithmetic to integrals.
+- **Stage briefings:** each topic opens with a plain-language explanation and a small formula toolkit, inspired by the Feynman technique.
+- **Fast challenges:** each stage mixes formula recall with applied problems.
+- **Keep your pace:** correct answers build a streak; a mistake adds a six-second penalty.
+- **Topic practice:** open the sidebar to practise any individual topic outside the main run.
+- **Personal best:** your best run, completed runs, and cleared stages are saved locally in your browser.
 
 ## Topics
 
-Square roots, powers, short multiplication, equations, logarithms, trigonometry, derivatives, integrals, arithmetic, fractions, percentages, geometry, functions, limits, sequences and series, probability, matrices, and vectors.
+Arithmetic, fractions, percentages, powers, square roots, short multiplication, equations, functions, geometry, sequences and series, probability, matrices, vectors, logarithms, trigonometry, limits, derivatives, and integrals.
 
-## Use
+## Run it
 
-Open `index.html` in a modern browser. No build step or account is required. KaTeX is loaded from a CDN to render mathematical notation.
+Open `index.html` in a modern browser. No build step or account is required. KaTeX and the interface fonts are loaded from CDNs.
 
-Practice history is stored locally in the browser; it is not uploaded to a server.
+Game statistics are stored locally in the browser; they are not uploaded to a server.
