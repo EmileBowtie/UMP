@@ -1082,7 +1082,7 @@ const TOPICS = [
     ],
     gen() {
       const total = randInt(4, 12), good = randInt(1, total-1);
-      return { q: 'A bag has ' + good + ' red counters and ' + (total-good) + ' blue counters. What is P(red)?', o: [good+'/'+total, (total-good)+'/'+total, total+'/'+good], a: 0, e: 'Favourable red counters divided by all counters.', w: ['', 'That counts blue counters.', 'The fraction is inverted.'] };
+      return { q: 'A bag has ' + good + ' red counters and ' + (total-good) + ' blue counters. What is P(red)?', o: [good+'/'+total, (good+1)+'/'+total, total+'/'+good], a: 0, e: 'Favourable red counters divided by all counters.', w: ['', 'That counts blue counters.', 'The fraction is inverted.'] };
     }
   },
   {
