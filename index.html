@@ -210,6 +210,10 @@ function write(key,value){try{localStorage.setItem(key,JSON.stringify(value))}ca
 function randInt(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function uniqueOptions(correct, ...distractors) {
+  const options = [...new Set([correct, ...distractors].map(String))];
+  return options.length >= 3 ? options.slice(0, 3) : null;
+}
 function formatTime(ms,precise){const s=Math.max(0,ms)/1000;const m=Math.floor(s/60),sec=Math.floor(s%60),tenths=Math.floor((s%1)*10);return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+(precise?'.'+tenths:'')}
 function renderMath(el){if(window.renderMathInElement){try{renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'$$',right:'$$',display:true}],throwOnError:false})}catch(e){}}}
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'})}
