@@ -3,127 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10120f">
+<meta name="theme-color" content="#0d0818">
 <meta name="description" content="A math speedrun from arithmetic to calculus. Learn the idea, solve the stage, beat your best time.">
 <title>UMP — Math Speedrun</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#10120f;--panel:#181b17;--panel2:#20241e;--line:#30372d;--text:#f1f2e9;--muted:#9ba391;--acid:#c7f36b;--acid-dark:#263316;--red:#ff786d;--green:#a7e66a;--mono:"DM Mono",ui-monospace,monospace;--sans:"Manrope",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#0d0818;--bg2:#140d24;--panel:#1b1230;--panel2:#24183d;--line:#3a2a57;--text:#f5efff;--muted:#a99bbd;--purple:#a78bfa;--purple2:#7c3aed;--pink:#e879f9;--bad:#fb7185;--mono:"Space Mono",ui-monospace,monospace;--sans:"Space Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px}
-body{min-height:100vh;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:48px 48px}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#48247755,transparent 55%),radial-gradient(ellipse at 100% 80%,#3b176633,transparent 42%),linear-gradient(145deg,#0d0818,#100a1d 60%,#0b0713);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(90deg,#c4a7ff10 1px,transparent 1px),linear-gradient(#c4a7ff10 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
 button{font:inherit}
-button:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
 button:disabled{cursor:default}
-.shell{min-height:100vh;display:flex;flex-direction:column}
-.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,56px);border-bottom:1px solid var(--line);background:rgba(16,18,15,.92);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:-.05em;font-size:19px}
-.brand-mark{width:28px;height:28px;border:1px solid var(--acid);color:var(--acid);display:grid;place-items:center;font:500 14px var(--mono);transform:rotate(-8deg)}
-.brand small{font:400 10px var(--mono);letter-spacing:.12em;color:var(--muted);margin-left:4px}
+.shell{min-height:100vh;display:flex;flex-direction:column;position:relative}
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,72px);border-bottom:1px solid #ffffff12;background:#10091dcc;position:relative;z-index:10;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:-.06em;font-size:19px}
+.brand-mark{width:32px;height:32px;border:1px solid var(--purple);color:var(--purple);display:grid;place-items:center;font:500 16px var(--mono);transform:rotate(-8deg);box-shadow:0 0 18px #a78bfa22}
+.brand small{font:400 9px var(--mono);letter-spacing:.14em;color:var(--muted);margin-left:5px}
 .top-actions{display:flex;align-items:center;gap:10px}
-.icon-btn,.quiet-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;min-height:40px;padding:0 13px;cursor:pointer;transition:border-color .18s,background .18s}
-.icon-btn{width:42px;padding:0;font-size:18px}
-.icon-btn:hover,.quiet-btn:hover{border-color:var(--acid)}
-.main{width:min(1120px,100%);margin:0 auto;padding:clamp(28px,6vh,72px) clamp(18px,4vw,40px) 60px;flex:1}
-.eyebrow{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acid);display:flex;align-items:center;gap:10px}
-.eyebrow:before{content:"";width:22px;height:1px;background:var(--acid)}
-.hero{max-width:760px;margin:0 auto;text-align:left;padding:clamp(24px,7vh,84px) 0 50px}
-.hero h1{font-size:clamp(54px,10vw,112px);line-height:.9;letter-spacing:-.09em;margin:22px 0 24px;font-weight:800}
-.hero h1 span{display:block;color:var(--acid)}
-.hero-copy{color:var(--muted);font-size:16px;line-height:1.8;max-width:520px;margin:0 0 32px}
-.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.primary{background:var(--acid);color:#15190e;border:0;border-radius:7px;padding:15px 24px;min-height:52px;font-weight:800;cursor:pointer;transition:transform .18s,filter .18s}
-.primary:hover{filter:brightness(1.06);transform:translateY(-2px)}
-.secondary{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:14px 20px;min-height:52px;cursor:pointer;transition:border-color .18s}
-.secondary:hover{border-color:var(--acid)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:54px;max-width:720px}
-.stat{background:var(--bg);padding:18px 20px}
-.stat strong{display:block;font:500 23px var(--mono);letter-spacing:-.06em}
-.stat span{display:block;color:var(--muted);font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-top:7px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 18px}
-.section-head h2{font-size:20px;letter-spacing:-.04em;margin:0}
-.section-head p{margin:0;color:var(--muted);font-size:12px}
-.stage-strip{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:5px;margin:0 0 12px}
-.stage-tick{height:5px;background:var(--panel2);border-radius:4px}
-.stage-tick.done{background:var(--acid)}
-.stage-tick.current{background:var(--acid);box-shadow:0 0 12px #c7f36655}
-.stage-foot{display:flex;justify-content:space-between;color:var(--muted);font:11px var(--mono);letter-spacing:.04em}
-.screen{display:none;animation:screen-in .38s cubic-bezier(.2,.8,.2,1) both}
+.icon-btn,.quiet-btn{border:1px solid var(--line);background:#1b1230;color:var(--text);border-radius:9px;min-height:40px;padding:0 13px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.icon-btn{width:42px;padding:0;font-size:20px}
+.icon-btn:hover,.quiet-btn:hover{border-color:var(--purple);background:#2b1a48;transform:translateY(-1px)}
+.main{width:min(1100px,100%);margin:0 auto;padding:clamp(28px,5vh,64px) clamp(18px,4vw,42px) 64px;flex:1}
+.screen{display:none;animation:screen-in .48s cubic-bezier(.16,1,.3,1) both}
 .screen.active{display:block}
-@keyframes screen-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes question-in{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-.run-wrap{width:min(820px,100%);margin:0 auto;padding-top:14px}
-.run-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
-.run-stage{display:flex;align-items:center;gap:12px}
-.stage-index{font:500 12px var(--mono);color:var(--acid);letter-spacing:.08em}
-.stage-name{font-weight:700;font-size:15px}
-.run-metrics{display:flex;align-items:center;gap:22px}
+@keyframes screen-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.eyebrow{font:500 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--pink);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.hero{max-width:850px;margin:0 auto;text-align:center;padding:clamp(24px,7vh,80px) 0 56px;position:relative}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid #a78bfa22;border-radius:50%;pointer-events:none}
+.hero:before{width:280px;height:280px;top:28px;left:50%;transform:translateX(-50%);box-shadow:0 0 80px #7c3aed20,inset 0 0 60px #7c3aed12}
+.hero:after{width:390px;height:390px;top:-28px;left:50%;transform:translateX(-50%);border-style:dashed;opacity:.5}
+.hero .eyebrow{justify-content:center}
+.hero h1{font-size:clamp(58px,12vw,128px);line-height:.82;letter-spacing:-.105em;margin:28px 0 24px;font-weight:700;text-shadow:0 8px 45px #a78bfa30}
+.hero h1 span{display:block;color:var(--purple);-webkit-text-stroke:1px #d9c7ff;text-shadow:0 0 32px #a78bfa55}
+.hero-copy{color:#c4b6d8;font-size:16px;line-height:1.7;max-width:490px;margin:0 auto 30px}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.primary{background:linear-gradient(135deg,#c4a7ff,#9364ed 75%);color:#180d2b;border:1px solid #d8c5ff;border-radius:10px;padding:15px 25px;min-height:54px;font-weight:700;letter-spacing:.015em;cursor:pointer;box-shadow:0 7px 0 #4e2a8c,0 12px 30px #8b5cf633;transition:transform .18s,box-shadow .18s,filter .18s}
+.primary:hover{filter:brightness(1.09);transform:translateY(-3px);box-shadow:0 10px 0 #4e2a8c,0 18px 38px #8b5cf644}
+.primary:active{transform:translateY(4px);box-shadow:0 2px 0 #4e2a8c,0 5px 15px #8b5cf633}
+.secondary{background:#1a102b;color:#e7dafa;border:1px solid #594276;border-radius:10px;padding:14px 20px;min-height:54px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.secondary:hover{background:#28183e;border-color:var(--purple);transform:translateY(-2px)}
+.stats{display:flex;justify-content:center;gap:0;margin:52px auto 0;max-width:650px;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18}
+.stat{flex:1;padding:17px 18px;position:relative}
+.stat+ .stat:before{content:"";position:absolute;left:0;top:20%;height:60%;width:1px;background:#ffffff1c}
+.stat strong{display:block;font:500 22px var(--mono);letter-spacing:-.06em;color:#e9dcff}
+.stat span{display:block;color:var(--muted);font:400 9px var(--mono);letter-spacing:.13em;text-transform:uppercase;margin-top:7px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 16px}
+.section-head h2{font-size:18px;letter-spacing:-.04em;margin:0}
+.section-head p{margin:0;color:var(--muted);font:10px var(--mono);letter-spacing:.08em}
+.stage-strip{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:5px;margin:0 0 12px}
+.stage-tick{height:7px;background:#241837;border:1px solid #3b2a56;border-radius:3px;transform:skewX(-18deg)}
+.stage-tick.done{background:linear-gradient(90deg,#7c3aed,#c4a7ff);border-color:#b99aff;box-shadow:0 0 10px #a78bfa55}
+.stage-tick.current{background:var(--pink);box-shadow:0 0 12px #e879f988}
+.stage-foot{display:flex;justify-content:space-between;color:#88799e;font:9px var(--mono);letter-spacing:.08em}
+.run-wrap{width:min(850px,100%);margin:0 auto;padding-top:4px}
+.run-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;padding:13px 16px;border:1px solid #4a3569;background:linear-gradient(110deg,#24163b,#170f28);border-radius:13px;box-shadow:0 12px 40px #0003}
+.run-stage{display:flex;align-items:center;gap:12px;min-width:0}
+.stage-index{font:500 10px var(--mono);color:var(--pink);letter-spacing:.08em;white-space:nowrap}
+.stage-name{font-weight:700;font-size:17px;letter-spacing:-.035em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.run-metrics{display:flex;align-items:center;gap:20px}
 .metric{text-align:right}
-.metric strong{display:block;font:500 19px var(--mono);font-variant-numeric:tabular-nums}
-.metric span{display:block;color:var(--muted);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
-.run-progress{height:4px;background:var(--panel2);border-radius:8px;overflow:hidden;margin-bottom:34px}
-.run-progress i{height:100%;display:block;background:var(--acid);width:0;transition:width .4s cubic-bezier(.2,.8,.2,1)}
-.stage-intro{border:1px solid var(--line);background:linear-gradient(135deg,#1b2017,#151813);padding:clamp(24px,5vw,46px);border-radius:12px;position:relative;overflow:hidden}
-.stage-intro:after{content:attr(data-number);position:absolute;right:14px;top:-28px;font:500 clamp(130px,25vw,250px)/1 var(--mono);color:#ffffff06;pointer-events:none}
-.stage-intro h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.07em;margin:12px 0 14px;line-height:1}
-.stage-intro .concept{max-width:600px;color:#c0c7b5;font-size:15px;line-height:1.75;margin:0 0 28px}
-.brief-label{font:500 10px var(--mono);letter-spacing:.14em;color:var(--acid);text-transform:uppercase;margin-bottom:10px}
-.formula-peek{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px}
-.formula-chip{background:var(--panel2);border:1px solid var(--line);padding:11px 14px;border-radius:7px;color:var(--text);font-size:14px}
-.stage-intro .primary{min-width:190px}
-.question-card{animation:question-in .28s cubic-bezier(.2,.8,.2,1) both}
-.question-kicker{font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acid);margin:0 0 20px}
-.question-text{font-size:clamp(23px,4vw,34px);line-height:1.4;letter-spacing:-.04em;font-weight:700;margin:0 auto 32px;max-width:720px}
-.answers{display:grid;grid-template-columns:1fr;gap:10px;max-width:650px}
-.answer{display:flex;align-items:center;gap:16px;width:100%;min-height:62px;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:14px 18px;border-radius:8px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
-.answer:hover:not(:disabled){border-color:#839b50;background:#20261b;transform:translateX(3px)}
-.answer-key{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border:1px solid var(--line);border-radius:5px;color:var(--muted);font:11px var(--mono)}
-.answer-text{font-size:16px;line-height:1.45}
-.answer.correct{border-color:var(--green);background:#202b19}
-.answer.correct .answer-key{background:var(--green);color:#10150c;border-color:var(--green)}
-.answer.wrong{border-color:var(--red);background:#2a1c1a}
-.answer.wrong .answer-key{border-color:var(--red);color:var(--red)}
-.feedback{max-width:650px;margin-top:18px;padding:14px 16px;background:var(--panel);border-left:2px solid var(--acid);color:#c2c9b9;line-height:1.6;display:none}
+.metric strong{display:block;font:500 18px var(--mono);font-variant-numeric:tabular-nums;color:#eee4ff}
+.metric span{display:block;color:#9685ac;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.run-progress{height:7px;background:#251a38;border:1px solid #392850;border-radius:20px;overflow:hidden;margin-bottom:25px;transform:skewX(-12deg)}
+.run-progress i{height:100%;display:block;background:linear-gradient(90deg,#7c3aed,#a78bfa,#e879f9);width:0;transition:width .55s cubic-bezier(.16,1,.3,1);box-shadow:0 0 16px #b78bfa}
+.question-card{position:relative;padding:clamp(24px,5vw,48px);border:1px solid #4c376d;border-radius:17px;background:linear-gradient(145deg,#211535f5,#160f25f7);box-shadow:0 25px 80px #0005,inset 0 1px #ffffff0b;overflow:hidden;animation:question-in .36s cubic-bezier(.16,1,.3,1) both}
+.question-card:before{content:"";position:absolute;top:0;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,#c4a7ff,#e879f9,transparent);opacity:.85}
+.question-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-100px;bottom:-110px;background:#8b5cf622;filter:blur(8px);pointer-events:none}
+@keyframes question-in{from{opacity:0;transform:translateY(20px) scale(.985);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.question-kicker{font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--pink);margin:0 0 22px}
+.question-text{font-size:clamp(25px,4.5vw,40px);line-height:1.3;letter-spacing:-.045em;font-weight:700;margin:0 auto 34px;max-width:720px;position:relative;z-index:1}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;position:relative;z-index:1}
+.answer{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;text-align:left;background:#211633;border:1px solid #493463;color:var(--text);padding:15px 17px;border-radius:11px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
+.answer:hover:not(:disabled){border-color:#b99aff;background:#302047;transform:translateY(-3px);box-shadow:0 8px 22px #0003}
+.answer-key{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border:1px solid #634987;border-radius:7px;color:#c4a7ff;font:11px var(--mono);background:#2d1d45}
+.answer-text{font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.answer.correct{border-color:#c4a7ff;background:#39245b;box-shadow:0 0 24px #a78bfa28}
+.answer.correct .answer-key{background:#c4a7ff;color:#211235;border-color:#c4a7ff}
+.answer.wrong{border-color:var(--bad);background:#3a1c37}
+.answer.wrong .answer-key{border-color:var(--bad);color:#fecdd3}
+.feedback{max-width:720px;margin-top:18px;padding:14px 16px;background:#241736;border:1px solid #4b3567;border-left:3px solid var(--purple);border-radius:8px;color:#d0c2e2;line-height:1.6;display:none;position:relative;z-index:1}
 .feedback.show{display:block;animation:screen-in .2s ease both}
-.feedback b{color:var(--acid);font-weight:700}
-.question-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:650px;margin-top:22px}
-.hint{color:var(--muted);font:10px var(--mono);letter-spacing:.08em}
+.feedback b{color:#e5d5ff;font-weight:700}
+.question-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:720px;margin-top:22px;position:relative;z-index:1}
+.hint{color:#8e7da5;font:9px var(--mono);letter-spacing:.08em}
 .continue{display:none}
 .continue.show{display:inline-flex}
-.intermission{border:1px solid var(--line);border-radius:12px;padding:clamp(28px,6vw,52px);background:var(--panel);text-align:left}
-.intermission .big-number{font:500 clamp(48px,10vw,88px)/1 var(--mono);color:var(--acid);letter-spacing:-.09em;margin:14px 0}
-.intermission h2{font-size:clamp(28px,5vw,44px);letter-spacing:-.06em;margin:0 0 12px}
-.intermission p{color:var(--muted);line-height:1.7;max-width:520px}
-.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}
-.summary-stat{background:var(--panel);padding:18px}
-.summary-stat strong{font:500 clamp(19px,3vw,28px) var(--mono);display:block}
-.summary-stat span{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-top:6px}
-.summary-actions{display:flex;gap:10px;flex-wrap:wrap}
-.drawer-backdrop{position:fixed;inset:0;background:#0009;z-index:30;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.topic-fold{min-height:350px;display:grid;place-items:center;perspective:1200px;position:relative}
+.fold-sheet{width:min(610px,100%);min-height:260px;position:relative;display:grid;place-items:center;text-align:center;border:1px solid #6d4b99;border-radius:16px;background:linear-gradient(145deg,#30204b,#1b112d);box-shadow:0 25px 80px #0006;transform-origin:top center;overflow:hidden}
+.fold-sheet:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,#c4a7ff12 50%,transparent 75%);transform:translateX(-100%);animation:shine 1.2s ease .1s forwards}
+@keyframes shine{to{transform:translateX(100%)}}
+.fold-current,.fold-next{grid-area:1/1;padding:35px 20px;width:100%}
+.fold-current{animation:fold-away .75s cubic-bezier(.65,0,.35,1) forwards;transform-origin:top center;backface-visibility:hidden}
+.fold-next{opacity:0;animation:fold-reveal .85s cubic-bezier(.16,1,.3,1) .32s forwards}
+@keyframes fold-away{0%{transform:rotateX(0);opacity:1}65%{opacity:1}100%{transform:rotateX(-88deg);opacity:0}}
+@keyframes fold-reveal{0%{transform:rotateX(88deg) translateY(-14px);opacity:0}100%{transform:rotateX(0) translateY(0);opacity:1}}
+.fold-current span,.fold-next span{display:block;color:var(--pink);font:10px var(--mono);letter-spacing:.18em;margin-bottom:14px}
+.fold-current h2,.fold-next h2{font-size:clamp(34px,7vw,62px);letter-spacing:-.075em;line-height:.95;margin:0}
+.fold-next h2{color:#d8c5ff;text-shadow:0 0 28px #a78bfa44}
+.fold-next p{color:#b7a8cb;margin:14px 0 0;font-size:14px}
+.intermission{display:none}
+.drawer-backdrop{position:fixed;inset:0;background:#080411c9;z-index:30;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;backdrop-filter:blur(5px)}
 .drawer-backdrop.open{opacity:1;visibility:visible}
-.drawer{position:fixed;z-index:31;inset:0 auto 0 0;width:min(370px,88vw);background:#151813;border-right:1px solid var(--line);padding:22px 18px;transform:translateX(-102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer{position:fixed;z-index:31;inset:0 auto 0 0;width:min(370px,88vw);background:#160e25;border-right:1px solid #4b3567;padding:22px 18px;transform:translateX(-102%);transition:transform .38s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;box-shadow:20px 0 70px #0005}
 .drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 18px;border-bottom:1px solid var(--line)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 18px;border-bottom:1px solid #ffffff18}
 .drawer-head strong{font-size:16px;letter-spacing:-.04em}
-.drawer-sub{color:var(--muted);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:18px 2px 10px}
+.drawer-sub{color:var(--pink);font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin:18px 2px 10px}
 .topic-list{overflow:auto;display:grid;gap:5px;padding-right:3px}
-.topic-row{display:flex;align-items:center;gap:10px;padding:10px 9px;border-radius:7px;border:1px solid transparent}
-.topic-row:hover{background:var(--panel2)}
-.topic-num{font:11px var(--mono);color:var(--muted);width:22px}
+.topic-row{display:flex;align-items:center;gap:10px;padding:10px 9px;border-radius:8px;border:1px solid transparent}
+.topic-row:hover{background:#26183b;border-color:#493463}
+.topic-num{font:10px var(--mono);color:#907da9;width:22px}
 .topic-title{flex:1;font-size:13px;font-weight:600}
 .topic-state{font:9px var(--mono);color:var(--muted);text-transform:uppercase}
-.practice-btn{background:transparent;border:1px solid var(--line);color:var(--acid);border-radius:5px;padding:7px 9px;font:10px var(--mono);cursor:pointer}
-.practice-btn:hover{border-color:var(--acid);background:var(--acid-dark)}
-.drawer-foot{padding-top:14px;border-top:1px solid var(--line);margin-top:12px;color:var(--muted);font-size:11px;line-height:1.6}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--acid);color:#14180e;padding:11px 16px;border-radius:6px;font:500 11px var(--mono);z-index:50;transition:all .2s}
+.practice-btn{background:#211532;border:1px solid #594276;color:#d9c7ff;border-radius:6px;padding:7px 9px;font:9px var(--mono);cursor:pointer;transition:.18s}
+.practice-btn:hover{border-color:var(--purple);background:#39245b}
+.drawer-foot{padding-top:14px;border-top:1px solid #ffffff18;margin-top:12px;color:#9888aa;font-size:11px;line-height:1.6}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#493463;border:1px solid #493463;margin:28px 0;border-radius:12px;overflow:hidden}
+.summary-stat{background:#1b1230;padding:18px}
+.summary-stat strong{font:500 clamp(19px,3vw,28px) var(--mono);display:block;color:#e4d5ff}
+.summary-stat span{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-top:6px}
+.summary-actions{display:flex;gap:10px;flex-wrap:wrap}
+#resultTitle{color:#e9dcff;text-shadow:0 0 28px #a78bfa33}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#c4a7ff;color:#180d2b;padding:11px 16px;border-radius:7px;font:500 10px var(--mono);z-index:50;transition:all .2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.footer{border-top:1px solid var(--line);padding:18px clamp(18px,4vw,56px);display:flex;justify-content:space-between;color:var(--muted);font:10px var(--mono);letter-spacing:.06em}
-@media(max-width:650px){.topbar{height:62px}.brand small{display:none}.hero{padding:35px 0 30px}.hero h1{font-size:clamp(56px,16vw,88px)}.stats{margin-top:36px}.stat{padding:14px 12px}.stat strong{font-size:19px}.stat span{font-size:8px}.stage-strip{gap:3px}.run-top{align-items:flex-start}.run-metrics{gap:12px}.metric strong{font-size:16px}.metric span{font-size:8px}.summary-grid{grid-template-columns:repeat(2,1fr)}.question-bottom{align-items:flex-start;flex-direction:column}.footer{gap:10px;flex-direction:column}.stage-intro:after{right:-18px}.formula-chip{font-size:12px}}
+.footer{border-top:1px solid #ffffff13;padding:17px clamp(18px,5vw,72px);display:flex;justify-content:space-between;color:#78698c;font:9px var(--mono);letter-spacing:.08em}
+@media(max-width:650px){.topbar{height:60px}.brand small{display:none}.main{padding-top:26px}.hero{padding:42px 0 38px}.hero h1{font-size:clamp(58px,17vw,92px)}.hero:before{width:220px;height:220px}.hero:after{width:300px;height:300px}.hero-copy{font-size:14px}.stats{margin-top:36px}.stat{padding:13px 8px}.stat strong{font-size:17px}.stat span{font-size:7px;letter-spacing:.07em}.stage-strip{gap:3px}.run-top{align-items:flex-start;padding:11px 12px}.run-stage{gap:8px;flex-direction:column;align-items:flex-start}.stage-name{font-size:14px}.run-metrics{gap:11px}.metric strong{font-size:15px}.metric span{font-size:7px}.run-top .icon-btn{width:34px;min-height:34px}.question-card{padding:23px 17px}.question-text{font-size:25px;margin-bottom:25px}.answers{grid-template-columns:1fr;gap:9px}.answer{min-height:58px;padding:12px 13px}.answer-text{font-size:15px}.question-bottom{align-items:flex-start;flex-direction:column}.summary-grid{grid-template-columns:repeat(2,1fr)}.footer{gap:8px;flex-direction:column}.fold-sheet{min-height:230px}.section-head p{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -138,9 +150,9 @@ button:disabled{cursor:default}
 <main class="main">
 <section class="screen active" id="home">
   <div class="hero">
-    <div class="eyebrow">18 stages · 1 continuous run</div>
+    <div class="eyebrow">18 TOPICS · 90 QUESTIONS</div>
     <h1>MATH<br><span>SPEEDRUN.</span></h1>
-    <p class="hero-copy">Start with arithmetic. Finish with calculus. Every stage gets harder, every second counts. Learn the idea, solve the problems, and beat your best time.</p>
+    <p class="hero-copy">One run. Eighteen topics. Ninety questions. Keep moving, build your streak, and race the clock from basic arithmetic to calculus.</p>
     <div class="hero-actions">
       <button class="primary" id="startRun">START SPEEDRUN <span aria-hidden="true">↗</span></button>
       <button class="secondary" id="openPractice">PRACTICE A TOPIC</button>
@@ -148,10 +160,10 @@ button:disabled{cursor:default}
     <div class="stats">
       <div class="stat"><strong id="bestTime">—</strong><span>Personal best</span></div>
       <div class="stat"><strong id="runsDone">0</strong><span>Runs completed</span></div>
-      <div class="stat"><strong id="topicsDone">0 / 18</strong><span>Stages cleared</span></div>
+      <div class="stat"><strong id="topicsDone">0 / 18</strong><span>Topics cleared</span></div>
     </div>
   </div>
-  <div class="section-head"><div><h2>The route</h2><p>From the first calculation to the final integral.</p></div><p>18 STAGES</p></div>
+  <div class="section-head"><div><h2>THE RUN</h2><p>ONE CONTINUOUS LINE FROM ARITHMETIC TO CALCULUS</p></div><p>18 TOPICS</p></div>
   <div class="stage-strip" id="homeStrip"></div>
   <div class="stage-foot"><span>01 · ARITHMETIC</span><span>18 · INTEGRALS</span></div>
 </section>
@@ -159,10 +171,10 @@ button:disabled{cursor:default}
 <section class="screen" id="game">
   <div class="run-wrap">
     <div class="run-top">
-      <div class="run-stage"><span class="stage-index" id="stageIndex">STAGE 01 / 18</span><span class="stage-name" id="stageName">Arithmetic</span></div>
+      <div class="run-stage"><span class="stage-index" id="stageIndex">TOPIC 01 / 18</span><span class="stage-name" id="stageName">Arithmetic</span></div>
       <div class="run-metrics">
-        <div class="metric"><strong id="clock">00:00.0</strong><span>Run time</span></div>
-        <div class="metric"><strong id="streak">0×</strong><span>Streak</span></div>
+        <div class="metric"><strong id="clock">00:00.0</strong><span>TIME</span></div>
+        <div class="metric"><strong id="streak">0×</strong><span>STREAK</span></div>
         <button class="icon-btn" id="quitRun" aria-label="End run" title="End run">×</button>
       </div>
     </div>
@@ -195,9 +207,9 @@ button:disabled{cursor:default}
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="drawer" aria-label="Topic practice sidebar" aria-hidden="true">
   <div class="drawer-head"><strong>TOPIC SELECT</strong><button class="icon-btn" id="closeDrawer" aria-label="Close sidebar">×</button></div>
-  <div class="drawer-sub">Choose a stage to practise</div>
+  <div class="drawer-sub">PICK A TOPIC</div>
   <div class="topic-list" id="topicList"></div>
-  <div class="drawer-foot">The main speedrun always follows the full route. Topic practice is separate, so you can drill any stage whenever you want.</div>
+  <div class="drawer-foot">The main run follows the full topic route. Free practice lets you jump straight into any topic.</div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -741,92 +753,6 @@ const TOPICS = [
     }
   },
 ];
-function generatedPractice(topic,i){
- const a=randInt(2,7); let b=randInt(2,6); if(Math.abs(b-a)<=1)b=a<=4?a+2:a-2; const n=randInt(2,4),x=n+2; const angle=pick([30,45,60]), triple=pick([[3,4,5],[5,12,13],[8,15,17]]), base=randInt(2,5), val=pick([0,1]);
- const q=(s,v,w1,w2,e)=>({q:s,o:[String(v),String(w1),String(w2)],a:0,e:e,w:['','Проверьте подстановку.','Проверьте вычисления.']});
- switch(topic){
- case 'sqrt':
-  if(i===0)return q('Simplify \\(\\sqrt{'+a*a+'\\cdot'+b*b+'}\\).',a*b,a*b+1,a*b-1,'Take the square roots of both factors.');
-  if(i===1)return q('Evaluate \\(\\sqrt{'+a*a+'/'+b*b+'}\\).',a+'/'+b,(a+1)+'/'+b,a+'/'+(b+1),'Take the square root of numerator and denominator.');
-  if(i===2)return q('Evaluate \\(\\sqrt{(-'+a+')^2}\\).',a,a+1,-a,'The principal square root is non-negative.');
-  return q('Evaluate \\((\\sqrt{'+a*a+'})^2\\).',a*a,a*a+1,a,'Squaring the root returns the radicand.');
- case 'pow':
-  if(i===0)return q('Simplify \\(2^'+a+'\\cdot2^'+b+'\\).','2^'+(a+b),'2^'+(a*b),'2^'+(a-b),'Add exponents.');
-  if(i===1)return q('Simplify \\(3^'+(a+b)+'/3^'+b+'\\).','3^'+a,'3^'+(a+b),'3^'+b,'Subtract exponents.');
-  if(i===2)return q('Simplify \\((2^'+a+')^'+b+'\\).','2^'+(a*b),'2^'+(a+b),'2^'+a,'Multiply exponents.');
-  if(i===3)return q('Evaluate \\('+a+'^0\\).',1,0,a,'Any non-zero number to power zero is 1.');
-  if(i===4)return q('Evaluate \\(2^{-'+a+'}\\).','1/'+(2**a),'-'+(2**a),'1/2','A negative exponent means reciprocal.');
-  return q('Evaluate \\((2\\cdot3)^'+a+'\\).',6**a,2**a+3**a,6*a,'Apply the power to both factors.');
- case 'binom':
-  if(i===0)return q('Evaluate \\(('+a+'+'+b+')^2\\).',(a+b)**2,a*a+b*b,(a-b)**2,'Use the square-of-a-sum formula.');
-  if(i===1)return q('Evaluate \\(('+a+'-'+b+')^2\\).',(a-b)**2,a*a+b*b,(a+b)**2,'Use the square-of-a-difference formula.');
-  if(i===2)return q('Evaluate \\('+a*a+'-'+b*b+'\\).',(a-b)*(a+b),a*a+b*b,(a-b)**2,'Difference of squares.');
-  if(i===3)return q('Evaluate \\(('+a+'+'+b+')^3\\).',(a+b)**3,a**3+b**3,(a+b)**2,'Cube of a sum.');
-  if(i===4)return q('Evaluate \\(('+a+'-'+b+')^3\\).',(a-b)**3,a**3-b**3,(a-b)**2,'Cube of a difference.');
-  return q('Evaluate \\('+a+'^3+'+b+'^3\\).',a**3+b**3,(a+b)**3,a**3-b**3,'Substitute into the sum of cubes.');
- case 'eq':
-  if(i===0){const r1=randInt(1,4),r2=randInt(2,5);return q('Solve \\(x^2-'+(r1+r2)+'x+'+(r1*r2)+'=0\\) using the quadratic formula.',r1+', '+r2,r1+', '+(r2+1),(r1+1)+', '+r2,'The roots are '+r1+' and '+r2+'.');}
-  if(i===1){const d=b*b-4*a;return q('For \\(x^2+'+b+'x+'+a+'=0\\), calculate D.',d,b*b+4*a,b*b,'D = b² − 4ac.');}
-  if(i===2)return q('A quadratic has D = '+a+'. How many distinct real roots?',2,1,0,'Positive discriminant gives two roots.');
-  if(i===3)return q('A quadratic has D = 0. How many distinct real roots?',1,2,0,'Zero discriminant gives one repeated root.');
-  if(i===4)return q('Solve \\('+a+'x+'+b+'='+(a*x+b)+'\\).',x,x+1,x-1,'Subtract b, then divide by a.');
-  return q('Complete the square in \\(x^2+'+(2*a)+'x\\). What constant is subtracted?',a*a,a,2*a+1,'Subtract (b/2)².');
- case 'log':
-  if(i===0)return q('If \\(\\log_2 '+(2**n)+'=c\\), find c.',n,n+1,n-1,'2 to the power '+n+' equals '+(2**n)+'.');
-  if(i===1)return q('Evaluate \\(\\log_'+a+' '+a+'\\).',1,0,a,'The logarithm of its base is 1.');
-  if(i===2)return q('Evaluate \\(\\log_'+a+' 1\\).',0,1,a,'a to power zero is 1.');
-  if(i===3)return q('Evaluate \\(\\log_2(2^'+a+'\\cdot2^'+b+')\\).',a+b,a*b,a-b,'The product rule adds logarithms.');
-  if(i===4)return q('Evaluate \\(\\log_2(2^'+a+'/2^'+b+')\\).',a-b,a+b,a*b,'The quotient rule subtracts logarithms.');
-  if(i===5)return q('Evaluate \\(\\log_2((2^'+a+')^'+b+')\\).',a*b,a+b,a-b,'Move the exponent in front.');
-  return q('Evaluate \\(\\log_2 '+(2**n)+'\\).',n,n+1,1,'2 to the power '+n+' equals '+(2**n)+'.');
- case 'trig':
-  if(i===0){const v={30:'1/2',45:'√2/2',60:'√3/2'}[angle];return q('Evaluate sin '+angle+'°.',v,'1','0','Substitute the randomly selected standard angle.');}
-  if(i===1){const v={30:'√3/2',45:'√2/2',60:'1/2'}[angle];return q('Evaluate cos '+angle+'°.',v,'1','0','Substitute the randomly selected standard angle.');}
-  if(i===2){const v={30:'1/√3',45:'1',60:'√3'}[angle];return q('Evaluate tan '+angle+'°.',v,'0','2','Substitute the randomly selected standard angle.');}
-  if(i===3){const [p,r,h]=triple;return q('If sin θ = '+p+'/'+h+' and cos θ = '+r+'/'+h+', find sin² θ + cos² θ.',1,0,2,'The Pythagorean identity equals 1.');}
-  if(i===4){const v={30:'√3/2',45:'√2/2',60:'1/2'}[angle];return q('Evaluate sin(90° − '+angle+'°).',v,'1','0','Use the co-function identity.');}
-  if(i===5){const [p,r,h]=triple;return q('If sin θ = '+p+'/'+h+' and cos θ = '+r+'/'+h+', find 2sin θ cos θ.',(2*p*r)+'/'+(h*h),(p*r)+'/'+(h*h),(p+r)+'/'+h,'Multiply 2 × sin θ × cos θ.');}
-  if(i===6){const [p,r,h]=triple;return q('If sin θ = '+p+'/'+h+' and cos θ = '+r+'/'+h+', find cos² θ − sin² θ.',(r*r-p*p)+'/'+(h*h),(r*r+p*p)+'/'+(h*h),(r-p)+'/'+h,'Subtract sin² from cos².');}
-  if(i===7){const v={30:'2',45:'√2',60:'2/√3'}[angle];return q('Evaluate 1/sin '+angle+'°.',v,'1','0','Take the reciprocal of the sine value.');}
-  if(i===8){const v={30:'2/√3',45:'√2',60:'2'}[angle];return q('Evaluate 1/cos '+angle+'°.',v,'1','0','Take the reciprocal of the cosine value.');}
-  if(i===9){const [p,r,h]=triple;return q('If tan θ = '+p+'/'+r+', find 1 + tan² θ.',(h*h)+'/'+(r*r),(p*p)+'/'+(r*r),(h+r)+'/'+r,'Use 1 + tan²θ = sec²θ.');}
-  if(i===10)return q('Evaluate sin('+angle+'° + '+(90-angle)+'°).',1,0,'1/2','The two angles add to 90°.');
-  if(i===11)return q('Evaluate cos('+angle+'° + '+(90-angle)+'°).',0,1,-1,'The two angles add to 90°.');
-  if(i===12){const v={30:'1/√3',45:'1',60:'√3'}[angle];return q('Evaluate tan '+angle+'°.',v,'0','2','Substitute the randomly selected standard angle.');}
-  const v={30:'1/2',45:'√2/2',60:'√3/2'}[angle];return q('Evaluate sin '+angle+'°.',v,'1','0','Substitute the randomly selected standard angle.');
- case 'der':
-  if(i===0)return q('If f(x)=x^'+n+', find f\'('+x+').',n*x**(n-1),(n+1)*x**(n-1),x**n,'Apply the power rule.');
-  if(i===1){const v={30:'√3/2',45:'√2/2',60:'1/2'}[angle];return q('Find the derivative of sin x at x='+angle+'°.',v,'1','0','The derivative is cos x.');}
-  if(i===2){const v={30:'-1/2',45:'-√2/2',60:'-√3/2'}[angle];return q('Find the derivative of cos x at x='+angle+'°.',v,'0','1','The derivative is −sin x.');}
-  if(i===3){const v={30:'4/3',45:'2',60:'4'}[angle];return q('Find the derivative of tan x at x='+angle+'°.',v,'1','0','The derivative is 1/cos²x.');}
-  if(i===4)return q('Find the derivative of eˣ at x='+val+'.',val?'e':'1',val?'1':'e','0','The derivative of eˣ is eˣ.');
-  if(i===5)return q('Find the derivative of ln x at x='+x+'.','1/'+x,'1/'+(x+1),'1/'+(x-1),'The derivative is 1/x.');
-  if(i===6){const f=randInt(2,6),g=randInt(2,6),fp=randInt(2,6),gp=randInt(2,6),v=fp*g+f*gp;return q('If f='+f+', g='+g+', f\'='+fp+', g\'='+gp+', find (fg)\'.',v,v+f,v-f,'Product rule: f\'g + fg\'.');}
-  if(i===7){const f=randInt(2,6),g=randInt(3,7),fp=randInt(2,6),gp=randInt(1,3),v=fp*g-f*gp;return q('If f='+f+', g='+g+', f\'='+fp+', g\'='+gp+', find (f/g)\'.',v+'/'+(g*g),(fp*g+f*gp)+'/'+(g*g),fp+'/'+gp,'Quotient rule: (f\'g − fg\')/g².');}
-  if(i===8){const v={30:'2/3',45:'√2',60:'2√3'}[angle];return q('Find derivative of 1/cos x at x='+angle+'°.',v,'0','1','The derivative is sin x / cos²x.');}
-  if(i===9){const v={30:'-4',45:'-2',60:'-4/3'}[angle];return q('Evaluate −1/sin²x at x='+angle+'°.',v,'1','0','The derivative of cotangent is −1/sin²x.');}
-  if(i===10)return q('For f(x)='+base+'ˣ, find f\'('+x+').',base+'^'+x+' ln '+base,'ln '+base,base+'^'+(x-1),'The derivative is aˣ ln a.');
-  if(i===11){const z=pick([0,0.6,0.8]),v=z===0?'1':z===0.6?'5/4':'5/3';return q('Find derivative of arcsin x at x='+z+'.',v,'2','0','Use 1/√(1−x²).');}
-  if(i===12){const z=randInt(0,2),v=1/(1+z*z);return q('Find derivative of arctan x at x='+z+'.',String(v),String(v+0.5),String(v/2),'Use 1/(1+x²).');}
-  if(i===13)return q('Find derivative of the constant '+a+'.',0,1,a,'The derivative of a constant is zero.');
-  {const u=randInt(2,6),chainV=u===6?3:u+1;return q('If f\'(g(x))='+u+' and g\'(x)='+chainV+', find the chain-rule product.',u*chainV,u+chainV,u*chainV+1,'Multiply the two derivatives.');}
- case 'int':
-  if(i===0)return q('For n='+n+', evaluate x^(n+1)/(n+1) at x='+x+'.',(x**(n+1))+'/'+(n+1),(x**n)+'/'+n,(x**(n+1))+'/'+n,'Substitute the randomly generated x and n.');
-  if(i===1)return q('Evaluate ln|x| at x='+x+'.','ln '+x,'ln '+(x+1),'ln '+(x-1),'Substitute the generated positive x value.');
-  if(i===2)return q('Evaluate eˣ at x='+val+'.',val?'e':'1',val?'1':'e','0','Substitute the generated exponent.');
-  if(i===3)return q('For a='+base+', evaluate aˣ/ln a at x='+val+'.',(val?base:'1')+'/ln '+base,'ln '+base,base+'^2','Substitute the generated base and exponent.');
-  if(i===4){const v={30:'-√3/2',45:'-√2/2',60:'-1/2'}[angle];return q('Evaluate −cos x at x='+angle+'°.',v,'0','-1','Substitute the generated angle into −cos x.');}
-  if(i===5){const v={30:'1/2',45:'√2/2',60:'√3/2'}[angle];return q('Evaluate sin x at x='+angle+'°.',v,'0','1','Substitute the generated angle into sin x.');}
-  if(i===6){const v={30:'1/√3',45:'1',60:'√3'}[angle];return q('Evaluate tan x at x='+angle+'°.',v,'0','2','Substitute the generated angle into tan x.');}
-  if(i===7){const v={30:'-√3',45:'-1',60:'-1/√3'}[angle];return q('Evaluate −cot x at x='+angle+'°.',v,'0','1','Substitute the generated angle into −cot x.');}
-  if(i===8){const v={30:'2/√3',45:'√2',60:'2'}[angle];return q('Evaluate 1/cos x at x='+angle+'°.',v,'0','1','Substitute the generated angle into sec x.');}
-  if(i===9){const z=pick([-1,0,1]),v=z===-1?'-π/2':z===0?'0':'π/2';return q('Evaluate arcsin x at x='+z+'.',v,z===-1?'0':'-π/2',z===1?'0':'π/2','Use the standard inverse-sine values.');}
-  if(i===10){const z=pick([-1,0,1]),v=z===-1?'-π/4':z===0?'0':'π/4';return q('Evaluate arctan x at x='+z+'.',v,z===-1?'0':'-π/4',z===1?'0':'π/4','Use the standard inverse-tangent values.');}
-  {const fb=randInt(5,12),fa=randInt(1,4),v=fb-fa;return q('If F(2)='+fb+' and F(1)='+fa+', find the definite integral from 1 to 2.',v,v+fa,fa-fb,'Use F(2) − F(1).');}
- }
- return null;
-}
-
 const ORDER=['arith','frac','pct','pow','sqrt','binom','eq','func','geo','seq','prob','matrix','vector','log','trig','lim','der','int'];
 const CONCEPTS={
 arith:'Arithmetic is the language of numbers. Operations follow a fixed order, and brackets tell you what to calculate first.',
@@ -856,20 +782,16 @@ const QUESTIONS_PER_STAGE=5;
 const CONCEPT_PREVIEW=2;
 
 function makeStageQuestions(topic){
- const formulaPool=shuffle(topic.formulas);
+ // Use only the questions explicitly written for this topic. No invented formula/property generators.
+ const pool=shuffle(Array.isArray(topic.formulas)?topic.formulas.slice():[]);
+ if(!pool.length)return [];
  const qs=[];
- for(let i=0;i<2;i++)qs.push({...formulaPool[i%formulaPool.length],kind:'Recall'});
- for(let i=0;i<3;i++){
-  let q=null;
-  if(typeof topic.gen==='function')q=topic.gen();
-  if(!q)q=generatedPractice(topic.id,randInt(0,Math.max(0,topic.formulas.length-1)));
-  if(!q)q=topic.formulas[(i+2)%topic.formulas.length];
-  qs.push({...q,kind:'Apply'});
- }
- return shuffle(qs);
+ for(let i=0;i<QUESTIONS_PER_STAGE;i++)qs.push({...pool[i%pool.length],kind:'QUESTION'});
+ return qs;
 }
 function buildRouteQuestions(){return TOPICS.map(t=>makeStageQuestions(t))}
-function makePracticeQuestions(topic){return makeStageQuestions(topic).concat(makeStageQuestions(topic).slice(0,1))}
+function makePracticeQuestions(topic){return makeStageQuestions(topic)}
+
 function getOptionText(value){return String(value)}
 function conceptCards(topic){return topic.overview.slice(0,CONCEPT_PREVIEW).map(x=>'<div class="formula-chip">'+x+'</div>').join('')}
 
@@ -883,40 +805,39 @@ function stopTicker(){if(ticker){clearInterval(ticker);ticker=null}}
 function startTicker(){stopTicker();ticker=setInterval(updateClock,100)}
 function updateProgress(){
  if(!state)return;
- let completed=state.mode==='run'?state.stageIndex*QUESTIONS_PER_STAGE+state.questionIndex:state.questionIndex;
- let total=state.mode==='run'?TOPIC_COUNT*QUESTIONS_PER_STAGE:state.questions.length;
+ const completed=state.mode==='run'?state.stageIndex*QUESTIONS_PER_STAGE+state.questionIndex:state.questionIndex;
+ const total=state.mode==='run'?TOPIC_COUNT*QUESTIONS_PER_STAGE:state.questions.length;
  $('runProgress').style.width=(Math.min(100,completed/total*100))+'%';
- $('stageIndex').textContent=state.mode==='run'?'STAGE '+String(state.stageIndex+1).padStart(2,'0')+' / '+TOPIC_COUNT:'PRACTICE';
+ $('stageIndex').textContent=state.mode==='run'?'TOPIC '+String(state.stageIndex+1).padStart(2,'0')+' / '+TOPIC_COUNT:'FREE PLAY';
  $('stageName').textContent=state.mode==='run'?TOPICS[state.stageIndex].name:TOPIC_BY_ID(state.topicId).name;
  $('streak').textContent=state.streak+'×';
 }
 function showIntro(){
- const topic=TOPICS[state.stageIndex];
  updateProgress();
- $('gameContent').innerHTML='<div class="stage-intro" data-number="'+String(state.stageIndex+1).padStart(2,'0')+'"><div class="brief-label">STAGE '+String(state.stageIndex+1).padStart(2,'0')+' / '+TOPIC_COUNT+' · '+(state.stageIndex===0?'THE START':'NEXT CHAPTER')+'</div><h1>'+topic.name+'</h1><p class="concept">'+CONCEPTS[topic.id]+'</p><div class="brief-label">THE TOOLKIT</div><div class="formula-peek">'+conceptCards(topic)+'</div><button class="primary" id="beginStage">ENTER STAGE ↗</button></div>';
- renderMath($('gameContent'));
- $('beginStage').onclick=()=>renderQuestion();
+ renderQuestion();
 }
 function showPracticeIntro(topic){
- $('stageIndex').textContent='FREE PRACTICE';
+ $('stageIndex').textContent='FREE PLAY';
  $('stageName').textContent=topic.name;
  $('runProgress').style.width='0%';
- $('gameContent').innerHTML='<div class="stage-intro" data-number="P"><div class="brief-label">SIDE QUEST · TOPIC PRACTICE</div><h1>'+topic.name+'</h1><p class="concept">'+CONCEPTS[topic.id]+'</p><div class="brief-label">THE TOOLKIT</div><div class="formula-peek">'+conceptCards(topic)+'</div><button class="primary" id="beginStage">START PRACTICE ↗</button></div>';
- renderMath($('gameContent'));
- $('beginStage').onclick=()=>renderQuestion();
+ renderQuestion();
 }
 function startRun(){
- stopTicker();state={mode:'run',stageIndex:0,questionIndex:0,questions:[],startedAt:Date.now(),penalty:0,correct:0,wrong:0,streak:0,bestStreak:0,answered:false,finishedAt:null};
+ stopTicker();
+ if(transitionTimer){clearTimeout(transitionTimer);transitionTimer=null}
+ state={mode:'run',stageIndex:0,questionIndex:0,questions:[],startedAt:Date.now(),penalty:0,correct:0,wrong:0,streak:0,bestStreak:0,answered:false,finishedAt:null};
  state.route=buildRouteQuestions();
  state.questions=state.route[0];
- showScreen('game');startTicker();showIntro();
+ showScreen('game');startTicker();renderQuestion();
 }
 function startPractice(topicId){
- if(state&&state.mode==='run'&&!state.finishedAt){if(!confirm('Leave this speedrun and switch to topic practice? Your current run will not be saved.'))return}
- stopTicker();const topic=TOPIC_BY_ID(topicId);
+ if(state&&state.mode==='run'&&!state.finishedAt){if(!confirm('Leave this run and switch to free practice? Your current run will not be saved.'))return}
+ stopTicker();if(transitionTimer){clearTimeout(transitionTimer);transitionTimer=null}
+ const topic=TOPIC_BY_ID(topicId);
  state={mode:'practice',topicId:topicId,stageIndex:0,questionIndex:0,questions:makePracticeQuestions(topic),startedAt:Date.now(),penalty:0,correct:0,wrong:0,streak:0,bestStreak:0,answered:false,finishedAt:null};
- closeDrawer();showScreen('game');startTicker();showPracticeIntro(topic);
+ closeDrawer();showScreen('game');startTicker();renderQuestion();
 }
+
 function renderQuestion(){
  if(!state)return;
  state.answered=false;
@@ -925,7 +846,7 @@ function renderQuestion(){
  const opts=shuffle(q.o.map((v,i)=>({value:v,index:i})));
  state.correctOption=opts.findIndex(o=>o.index===q.a);
  updateProgress();
- $('gameContent').innerHTML='<div class="question-card"><p class="question-kicker">'+(q.kind||'CHALLENGE')+' · QUESTION '+String(state.questionIndex+1).padStart(2,'0')+' / '+state.questions.length+'</p><h2 class="question-text" id="questionText">'+q.q+'</h2><div class="answers" role="group" aria-labelledby="questionText">'+opts.map((o,i)=>'<button class="answer" data-answer="'+i+'"><span class="answer-key">'+(i+1)+'</span><span class="answer-text">'+getOptionText(o.value)+'</span></button>').join('')+'</div><div class="feedback" id="feedback" aria-live="polite"></div><div class="question-bottom"><span class="hint">KEYBOARD: 1 / 2 / 3</span><button class="primary continue" id="continueBtn">CONTINUE ↗</button></div></div>';
+ $('gameContent').innerHTML='<div class="question-card"><p class="question-kicker">'+(state.mode==='run'?'TOPIC '+String(state.stageIndex+1).padStart(2,'0')+' / '+TOPIC_COUNT:'FREE PLAY')+' · QUESTION '+String(state.questionIndex+1).padStart(2,'0')+' / '+state.questions.length+'</p><h2 class="question-text" id="questionText">'+q.q+'</h2><div class="answers" role="group" aria-labelledby="questionText">'+opts.map((o,i)=>'<button class="answer" data-answer="'+i+'"><span class="answer-key">'+(i+1)+'</span><span class="answer-text">'+getOptionText(o.value)+'</span></button>').join('')+'</div><div class="feedback" id="feedback" aria-live="polite"></div><div class="question-bottom"><span class="hint">KEYBOARD: 1 / 2 / 3</span><button class="primary continue" id="continueBtn">CONTINUE ↗</button></div></div>';
  renderMath($('gameContent'));
  document.querySelectorAll('.answer').forEach(btn=>btn.addEventListener('click',()=>answerQuestion(Number(btn.dataset.answer),opts,q)));
  $('continueBtn').onclick=advance;
@@ -943,11 +864,11 @@ function answerQuestion(selected,opts,q){
  const feedback=$('feedback');
  if(ok){
   state.correct++;state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak);
-  feedback.innerHTML='<b>Clean.</b> '+(q.e||'Correct answer.');
+  feedback.innerHTML='<b>Nice.</b> '+(q.e||'Correct answer.');
   feedback.style.borderLeftColor='var(--green)';
  }else{
   state.wrong++;state.streak=0;state.penalty+=6000;
-  feedback.innerHTML='<b>+6 seconds.</b> '+(q.e||'Review the method, then keep moving.');
+  feedback.innerHTML='<b>+6 SEC.</b> '+(q.e||'Review the method, then keep moving.');
   feedback.style.borderLeftColor='var(--red)';
  }
  feedback.classList.add('show');
@@ -974,12 +895,18 @@ function finishStage(){
  const next=TOPICS[state.stageIndex+1];
  const cleared=read(STORE.cleared,[]);
  if(!cleared.includes(completed.id)){cleared.push(completed.id);write(STORE.cleared,cleared)}
+ state.stageIndex++;
+ state.questionIndex=0;
+ state.questions=state.route[state.stageIndex];
  updateProgress();
- $('gameContent').innerHTML='<div class="intermission"><div class="brief-label">STAGE CLEARED</div><div class="big-number">'+String(state.stageIndex+1).padStart(2,'0')+' / '+TOPIC_COUNT+'</div><h2>'+completed.name+' — done.</h2><p>Good pace. The next stage is <strong style="color:var(--text)">'+next.name+'</strong>. The difficulty steps up; keep your streak alive.</p><button class="primary" id="nextStage">NEXT STAGE ↗</button></div>';
- $('nextStage').onclick=()=>{
-  state.stageIndex++;state.questionIndex=0;state.questions=state.route[state.stageIndex];showIntro();
- };
+ $('gameContent').innerHTML='<div class="topic-fold"><div class="fold-sheet"><div class="fold-current"><span>TOPIC COMPLETE</span><h2>'+completed.name+'</h2></div><div class="fold-next"><span>UP NEXT · '+String(state.stageIndex+1).padStart(2,'0')+' / '+TOPIC_COUNT+'</span><h2>'+next.name+'</h2><p>Keep the run alive.</p></div></div></div>';
+ renderMath($('gameContent'));
+ transitionTimer=setTimeout(()=>{
+  transitionTimer=null;
+  if(state&&state.mode==='run'&&state.stageIndex<TOPIC_COUNT)renderQuestion();
+ },1120);
 }
+
 function finishRun(){
  state.finishedAt=Date.now();stopTicker();
  const time=elapsed(),best=read(STORE.best,null),runs=read(STORE.runs,0)+1;
@@ -995,7 +922,7 @@ function finishPractice(){
 function showResults(fullRun,isBest){
  const total=state.correct+state.wrong;
  $('resultEyebrow').textContent=fullRun?(isBest?'NEW PERSONAL BEST':'RUN COMPLETE'):'PRACTICE COMPLETE';
- $('resultTitle').textContent=fullRun?(isBest?'NEW RECORD.':'YOU MADE IT.'):'STAGE CLEARED.';
+ $('resultTitle').textContent=fullRun?(isBest?'NEW RECORD.':'YOU MADE IT.') :'TOPIC COMPLETE.';
  $('resultCopy').textContent=fullRun?'You made it from arithmetic to calculus. Every stage cleared, every second counted.':('You completed a practice set for '+TOPIC_BY_ID(state.topicId).name+'. Take the idea into the next run.');
  $('resultTime').textContent=formatTime(elapsed(),false);
  $('resultAccuracy').textContent=(total?Math.round(state.correct/total*100):0)+'%';
