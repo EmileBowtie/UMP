@@ -131,11 +131,24 @@ button:disabled{cursor:default}
 .summary-stat strong{font:500 clamp(19px,3vw,28px) var(--mono);display:block;color:#e4d5ff}
 .summary-stat span{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-top:6px}
 .summary-actions{display:flex;gap:10px;flex-wrap:wrap}
+.history-copy{color:var(--muted);line-height:1.7;max-width:620px;margin:0 0 25px}
+.history-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18;color:var(--pink);font:10px var(--mono);letter-spacing:.1em}
+.history-tools{display:flex;gap:8px;flex-wrap:wrap}
+.history-tools .quiet-btn{font:9px var(--mono);min-height:36px;padding:0 10px}
+.history-list{display:grid;gap:8px;margin:18px 0 24px}
+.history-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:18px;padding:14px 16px;border:1px solid var(--line);border-radius:9px;background:#1b1230}
+.history-row strong{display:block;font:500 16px var(--mono);color:#eee4ff}
+.history-row small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.history-score{text-align:right;font:11px var(--mono);color:#d7c8ee}
+.history-tag{font:9px var(--mono);letter-spacing:.08em;color:var(--pink);border:1px solid #634987;border-radius:5px;padding:5px 7px}
+.history-empty{padding:28px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:9px;line-height:1.6}
+.history-back{margin-top:4px}
+.history-top-btn{font:9px var(--mono);letter-spacing:.08em;min-height:38px;padding:0 11px}
 #resultTitle{color:#e9dcff;text-shadow:0 0 28px #a78bfa33}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#c4a7ff;color:#180d2b;padding:11px 16px;border-radius:7px;font:500 10px var(--mono);z-index:50;transition:all .2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .footer{border-top:1px solid #ffffff13;padding:17px clamp(18px,5vw,72px);display:flex;justify-content:space-between;color:#78698c;font:9px var(--mono);letter-spacing:.08em}
-@media(max-width:650px){.topbar{height:60px}.brand small{display:none}.main{padding-top:26px}.hero{padding:42px 0 38px}.hero h1{font-size:clamp(58px,17vw,92px)}.hero:before{width:220px;height:220px}.hero:after{width:300px;height:300px}.hero-copy{font-size:14px}.stats{margin-top:36px}.stat{padding:13px 8px}.stat strong{font-size:17px}.stat span{font-size:7px;letter-spacing:.07em}.stage-strip{gap:3px}.run-top{align-items:flex-start;padding:11px 12px}.run-stage{gap:8px;flex-direction:column;align-items:flex-start}.stage-name{font-size:14px}.run-metrics{gap:11px}.metric strong{font-size:15px}.metric span{font-size:7px}.run-top .icon-btn{width:34px;min-height:34px}.question-card{padding:23px 17px}.question-text{font-size:25px;margin-bottom:25px}.answers{grid-template-columns:1fr;gap:9px}.answer{min-height:58px;padding:12px 13px}.answer-text{font-size:15px}.question-bottom{align-items:flex-start;flex-direction:column}.summary-grid{grid-template-columns:repeat(2,1fr)}.footer{gap:8px;flex-direction:column}.fold-sheet{min-height:230px}.section-head p{font-size:8px}}
+@media(max-width:650px){.topbar{height:60px}.top-actions{gap:6px}.history-top-btn{font-size:8px;padding:0 8px;min-height:34px}.brand small{display:none}.main{padding-top:26px}.hero{padding:42px 0 38px}.hero h1{font-size:clamp(58px,17vw,92px)}.hero:before{width:220px;height:220px}.hero:after{width:300px;height:300px}.hero-copy{font-size:14px}.stats{margin-top:36px}.stat{padding:13px 8px}.stat strong{font-size:17px}.stat span{font-size:7px;letter-spacing:.07em}.stage-strip{gap:3px}.run-top{align-items:flex-start;padding:11px 12px}.run-stage{gap:8px;flex-direction:column;align-items:flex-start}.stage-name{font-size:14px}.run-metrics{gap:11px}.metric strong{font-size:15px}.metric span{font-size:7px}.run-top .icon-btn{width:34px;min-height:34px}.question-card{padding:23px 17px}.question-text{font-size:25px;margin-bottom:25px}.answers{grid-template-columns:1fr;gap:9px}.answer{min-height:58px;padding:12px 13px}.answer-text{font-size:15px}.question-bottom{align-items:flex-start;flex-direction:column}.summary-grid{grid-template-columns:repeat(2,1fr)}.footer{gap:8px;flex-direction:column}.fold-sheet{min-height:230px}.section-head p{font-size:8px}.history-toolbar{align-items:flex-start;flex-direction:column}.history-row{grid-template-columns:minmax(0,1fr) auto;gap:9px}.history-tag{grid-column:1/-1;justify-self:start}.history-tools{width:100%}.history-tools .quiet-btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -144,6 +157,7 @@ button:disabled{cursor:default}
 <header class="topbar">
   <div class="brand"><span class="brand-mark">∑</span> UMP <small>MATH SPEEDRUN</small></div>
   <div class="top-actions">
+    <button class="quiet-btn history-top-btn" id="historyBtn">RUN HISTORY</button>
     <button class="icon-btn" id="menuBtn" aria-label="Open topic sidebar" title="Topics">☰</button>
   </div>
 </header>
@@ -156,6 +170,7 @@ button:disabled{cursor:default}
     <div class="hero-actions">
       <button class="primary" id="startRun">START SPEEDRUN <span aria-hidden="true">↗</span></button>
       <button class="secondary" id="openPractice">PRACTICE A TOPIC</button>
+      <button class="secondary" id="homeHistoryBtn">RUN HISTORY</button>
     </div>
     <div class="stats">
       <div class="stat"><strong id="bestTime">—</strong><span>Personal best</span></div>
@@ -200,6 +215,23 @@ button:disabled{cursor:default}
     </div>
   </div>
 </section>
+
+<section class="screen" id="history">
+  <div class="run-wrap">
+    <div class="eyebrow">PERSONAL RECORDS</div>
+    <h1 style="font-size:clamp(42px,8vw,68px);letter-spacing:-.08em;line-height:.95;margin:18px 0 10px">RUN HISTORY.</h1>
+    <p class="history-copy">Completed speedruns are saved in this browser. Your best time and previous results stay here after refreshing the page.</p>
+    <div class="history-toolbar">
+      <span id="historyCount">0 SAVED RUNS</span>
+      <div class="history-tools">
+        <button class="quiet-btn" id="makeTestRuns">GENERATE 15 TEST RECORDS</button>
+        <button class="quiet-btn" id="clearTestRuns">CLEAR TEST DATA</button>
+      </div>
+    </div>
+    <div class="history-list" id="historyList"></div>
+    <button class="secondary history-back" id="historyBack">← BACK TO START</button>
+  </div>
+</section>
 </main>
 <footer class="footer"><span>UMP · ULTIMATE MATH PRACTICE</span><span>YOUR PROGRESS IS SAVED LOCALLY</span></footer>
 </div>
@@ -216,7 +248,7 @@ button:disabled{cursor:default}
 <script>
 const $ = id => document.getElementById(id);
 const DAY = 86400000;
-const STORE = {best:'ump-speedrun-best-v1',runs:'ump-speedrun-runs-v1',cleared:'ump-speedrun-cleared-v1'};
+const STORE = {best:'ump-speedrun-best-v1',runs:'ump-speedrun-runs-v1',cleared:'ump-speedrun-cleared-v1',history:'ump-speedrun-history-v1'};
 function read(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}}
 function write(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
 function randInt(a,b){return a+Math.floor(Math.random()*(b-a+1))}
@@ -910,9 +942,13 @@ function finishStage(){
 function finishRun(){
  state.finishedAt=Date.now();stopTicker();
  const time=elapsed(),best=read(STORE.best,null),runs=read(STORE.runs,0)+1;
+ const total=state.correct+state.wrong;
  const isBest=best===null||time<best;
  if(isBest)write(STORE.best,time);
  write(STORE.runs,runs);
+ const history=read(STORE.history,[]);
+ history.unshift({id:'run-'+Date.now(),date:new Date().toISOString(),time:time,accuracy:total?Math.round(state.correct/total*100):0,correct:state.correct,wrong:state.wrong,penalty:state.penalty,source:'completed'});
+ write(STORE.history,history.slice(0,50));
  const cleared=TOPICS.map(t=>t.id);write(STORE.cleared,cleared);
  showResults(true,isBest);
 }
@@ -940,6 +976,31 @@ function updateHome(){
  $('topicsDone').textContent=cleared.length+' / '+TOPIC_COUNT;
  $('homeStrip').innerHTML=TOPICS.map((t,i)=>'<span class="stage-tick '+(cleared.includes(t.id)?'done':'')+'" title="'+t.name+'"></span>').join('');
 }
+function renderHistory(){
+ const history=read(STORE.history,[]);
+ $('historyCount').textContent=history.length+' SAVED RUNS';
+ $('historyList').innerHTML=history.length?history.map((r,i)=>{
+  const date=new Date(r.date);
+  const dateText=isNaN(date.getTime())?'Unknown date':date.toLocaleString();
+  return '<div class="history-row"><div><strong>'+formatTime(Number(r.time)||0,false)+'</strong><small>'+dateText+' · '+(Number(r.correct)||0)+' correct / '+((Number(r.correct)||0)+(Number(r.wrong)||0))+' questions</small></div><div class="history-score">'+(Number(r.accuracy)||0)+'% accuracy</div><span class="history-tag">'+(r.source==='test'?'TEST DATA':'COMPLETED RUN')+'</span></div>';
+ }).join(''):'<div class="history-empty">No completed speedruns yet.<br>Finish a full run and your result will appear here.</div>';
+}
+function openHistory(){renderHistory();showScreen('history')}
+function generateTestRuns(){
+ const history=read(STORE.history,[]).filter(r=>r.source!=='test');
+ for(let i=0;i<15;i++){
+  const correct=78+(i%5)*2,wrong=90-correct;
+  history.push({id:'test-'+(i+1),date:new Date(Date.now()-(i*86400000)).toISOString(),time:(245000+i*17300),accuracy:Math.round(correct/90*100),correct:correct,wrong:wrong,penalty:wrong*6000,source:'test'});
+ }
+ write(STORE.history,history.slice(0,50));
+ renderHistory();
+ toast('15 TEST RECORDS SAVED');
+}
+function clearTestRuns(){
+ write(STORE.history,read(STORE.history,[]).filter(r=>r.source!=='test'));
+ renderHistory();
+ toast('TEST DATA CLEARED');
+}
 function openDrawer(){
  $('drawer').classList.add('open');$('drawerBackdrop').classList.add('open');$('drawer').setAttribute('aria-hidden','false');$('menuBtn').setAttribute('aria-expanded','true');
 }
@@ -963,6 +1024,11 @@ document.addEventListener('keydown',e=>{
  if(!$('game').classList.contains('active')||!state||state.answered)return;
  if(['1','2','3'].includes(e.key)){const b=document.querySelectorAll('.answer')[Number(e.key)-1];if(b)b.click()}
 });
+$('historyBtn').onclick=openHistory;
+$('homeHistoryBtn').onclick=openHistory;
+$('historyBack').onclick=()=>{showScreen('home');updateHome()};
+$('makeTestRuns').onclick=generateTestRuns;
+$('clearTestRuns').onclick=clearTestRuns;
 buildTopicList();updateHome();
 </script>
 </body>
