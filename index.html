@@ -921,9 +921,9 @@ function finishPractice(){
 }
 function showResults(fullRun,isBest){
  const total=state.correct+state.wrong;
- $('resultEyebrow').textContent=fullRun?(isBest?'NEW PERSONAL BEST':'RUN COMPLETE'):'PRACTICE COMPLETE';
- $('resultTitle').textContent=fullRun?(isBest?'NEW RECORD.':'YOU MADE IT.') :'TOPIC COMPLETE.';
- $('resultCopy').textContent=fullRun?'You made it from arithmetic to calculus. Every stage cleared, every second counted.':('You completed a practice set for '+TOPIC_BY_ID(state.topicId).name+'. Take the idea into the next run.');
+ $('resultEyebrow').textContent=fullRun?(isBest?'NEW PERSONAL BEST':'RUN COMPLETE') :'PRACTICE COMPLETE';
+ $('resultTitle').textContent=fullRun?(isBest?'NEW RECORD.':'YOU MADE IT.'):'TOPIC COMPLETE.';
+ $('resultCopy').textContent=fullRun?'You made it from arithmetic to calculus. Every topic cleared, every second counted.':('You completed a practice set for '+TOPIC_BY_ID(state.topicId).name+'. Take the idea into the next run.');
  $('resultTime').textContent=formatTime(elapsed(),false);
  $('resultAccuracy').textContent=(total?Math.round(state.correct/total*100):0)+'%';
  $('resultCorrect').textContent=state.correct+' / '+total;
