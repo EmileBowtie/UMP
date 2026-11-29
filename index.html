@@ -899,18 +899,20 @@ function answerQuestion(selected,opts,q){
   feedback.innerHTML='<b>Nice.</b> '+(q.e||'Correct answer.');
   feedback.style.borderLeftColor='var(--green)';
  }else{
-  state.wrong++;state.streak=0;state.penalty+=6000;
-  feedback.innerHTML='<b>+6 SEC.</b> '+(q.e||'Review the method, then keep moving.');
+  state.wrong++;state.streak=0;
+  feedback.innerHTML='<b>RUN OVER.</b> '+(q.e||'Wrong answer. One mistake ends the attempt.');
   feedback.style.borderLeftColor='var(--red)';
  }
  feedback.classList.add('show');
  $('streak').textContent=state.streak+'×';
  updateClock();
- const next=$('continueBtn');next.classList.add('show');
+ const next=$('continueBtn');
  if(ok){
+  next.classList.add('show');
   transitionTimer=setTimeout(advance,620);
  }else{
-  next.textContent='GOT IT · CONTINUE ↗';
+  next.classList.remove('show');
+  transitionTimer=setTimeout(finishDeath,650);
  }
 }
 function advance(){
@@ -955,17 +957,27 @@ function finishRun(){
 function finishPractice(){
  state.finishedAt=Date.now();stopTicker();showResults(false,false);
 }
-function showResults(fullRun,isBest){
+function finishDeath(){
+ if(!state||state.finishedAt)return;
+ state.finishedAt=Date.now();stopTicker();
+ if(state.mode==='run'){
+  const total=state.correct+state.wrong,history=read(STORE.history,[]);
+  history.unshift({id:'run-'+Date.now(),date:new Date().toISOString(),time:elapsed(),accuracy:total?Math.round(state.correct/total*100):0,correct:state.correct,wrong:state.wrong,penalty:0,source:'failed'});
+  write(STORE.history,history.slice(0,50));
+ }
+ showResults(false,false,true);
+}
+function showResults(fullRun,isBest,died){
  const total=state.correct+state.wrong;
- $('resultEyebrow').textContent=fullRun?(isBest?'NEW PERSONAL BEST':'RUN COMPLETE') :'PRACTICE COMPLETE';
- $('resultTitle').textContent=fullRun?(isBest?'NEW RECORD.':'YOU MADE IT.'):'TOPIC COMPLETE.';
- $('resultCopy').textContent=fullRun?'You made it from arithmetic to calculus. Every topic cleared, every second counted.':('You completed a practice set for '+TOPIC_BY_ID(state.topicId).name+'. Take the idea into the next run.');
+ $('resultEyebrow').textContent=died?'RUN ENDED':(fullRun?(isBest?'NEW PERSONAL BEST':'RUN COMPLETE') :'PRACTICE COMPLETE');
+ $('resultTitle').textContent=died?'YOU DIED.':(fullRun?(isBest?'NEW RECORD.':'YOU MADE IT.'):'TOPIC COMPLETE.');
+ $('resultCopy').textContent=died?'One wrong answer ends the attempt. No retries inside a run — start again and beat your time.':(fullRun?'You made it from arithmetic to calculus. Every topic cleared, every second counted.':('You completed a practice set for '+TOPIC_BY_ID(state.topicId).name+'. Take the idea into the next run.'));
  $('resultTime').textContent=formatTime(elapsed(),false);
  $('resultAccuracy').textContent=(total?Math.round(state.correct/total*100):0)+'%';
  $('resultCorrect').textContent=state.correct+' / '+total;
  $('resultPenalty').textContent='+'+Math.round(state.penalty/1000)+'s';
- $('againBtn').textContent=fullRun?'RUN IT BACK ↗':'PRACTISE AGAIN ↗';
- $('againBtn').onclick=()=>fullRun?startRun():startPractice(state.topicId);
+ $('againBtn').textContent=died?'TRY AGAIN ↗':(fullRun?'RUN IT BACK ↗':'PRACTISE AGAIN ↗');
+ $('againBtn').onclick=()=>died||fullRun?startRun():startPractice(state.topicId);
  $('homeBtn').onclick=()=>{stopTicker();state=null;showScreen('home');updateHome()};
  showScreen('results');
 }
@@ -982,7 +994,7 @@ function renderHistory(){
  $('historyList').innerHTML=history.length?history.map((r,i)=>{
   const date=new Date(r.date);
   const dateText=isNaN(date.getTime())?'Unknown date':date.toLocaleString();
-  return '<div class="history-row"><div><strong>'+formatTime(Number(r.time)||0,false)+'</strong><small>'+dateText+' · '+(Number(r.correct)||0)+' correct / '+((Number(r.correct)||0)+(Number(r.wrong)||0))+' questions</small></div><div class="history-score">'+(Number(r.accuracy)||0)+'% accuracy</div><span class="history-tag">'+(r.source==='test'?'TEST DATA':'COMPLETED RUN')+'</span></div>';
+  return '<div class="history-row"><div><strong>'+formatTime(Number(r.time)||0,false)+'</strong><small>'+dateText+' · '+(Number(r.correct)||0)+' correct / '+((Number(r.correct)||0)+(Number(r.wrong)||0))+' questions</small></div><div class="history-score">'+(Number(r.accuracy)||0)+'% accuracy</div><span class="history-tag">'+(r.source==='test'?'TEST DATA':(r.source==='failed'?'FAILED RUN':'COMPLETED RUN'))+'</span></div>';
  }).join(''):'<div class="history-empty">No completed speedruns yet.<br>Finish a full run and your result will appear here.</div>';
 }
 function openHistory(){renderHistory();showScreen('history')}
